@@ -8,3 +8,9 @@ node_modules/
 
 # Archives (exports du kit, sauvegardes)
 *.zip
+
+# Fichiers GÉNÉRÉS par npm start / npm run check (recréés automatiquement)
+src/styles/tokens.css
+src/styles/tokens-doc.json
+INVENTAIRE.md
+src/atoms/icon/icon.html
