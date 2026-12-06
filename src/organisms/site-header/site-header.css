@@ -1,5 +1,6 @@
 /* Organisme — En-tête du site
-   Compose : logo + navigation + molecules/search-bar + atoms/avatar */
+   Compose : logo + navigation + molecules/search-bar + atoms/avatar
+   Responsive : sous 640px, la recherche passe sur sa propre ligne. */
 .site-header {
   display: flex;
   align-items: center;
@@ -36,4 +37,20 @@
 .site-header .search-bar {
   margin-inline-start: auto;
   max-width: var(--size-card-min);
+}
+
+/* Petits écrans : la recherche passe en dessous, sur toute la largeur.
+   (Les @media ne peuvent pas utiliser de variables : seul endroit où un px est permis.) */
+@media (max-width: 640px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: var(--space-inline-md);
+    padding-inline: var(--space-inset-md);
+  }
+  .site-header .search-bar {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+  }
 }

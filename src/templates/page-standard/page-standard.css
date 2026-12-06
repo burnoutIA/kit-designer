@@ -41,3 +41,11 @@
   font-size: var(--font-caption-size);
   text-align: center;
 }
+
+/* Petits écrans : marges latérales réduites. */
+@media (max-width: 640px) {
+  .page__main {
+    padding-block: var(--space-stack-lg);
+    padding-inline: var(--space-inset-md);
+  }
+}
