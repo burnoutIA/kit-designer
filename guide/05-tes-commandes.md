@@ -58,6 +58,8 @@ Tu peux demander à l'IA de l'écrire pour toi : *« Crée une commande /decline
 | `/variante` | Ajouter une variante à un composant existant, en respectant DECISION.md |
 | `/presentation` | Préparer une page de présentation d'un composant pour un client ou un dev |
 
-## Et les commandes du terminal ?
+## Et le terminal ?
 
-`npm run check`, `npm start`… sont aussi des commandes, mais pour **les outils** (`scripts/`). Tu n'as pas besoin de les écrire toi-même : si tu as besoin d'un nouvel outil (« vérifier que toutes les images ont un texte alternatif », « exporter les tokens pour Figma »), **demande à l'IA de le créer** et de l'ajouter à `package.json`. Ton rôle : décider de ce que l'outil doit vérifier.
+Les outils du kit (`npm start`, `npm run check`…) se lancent dans un terminal. Plutôt que de te les faire taper, le kit les **emballe dans des commandes du chat** : `/catalogue` et `/verifier`. Ouvre leurs fichiers dans `.github/prompts/` : c'est un bon modèle. Une commande peut lancer un outil **et** t'expliquer le résultat dans ton vocabulaire.
+
+Besoin d'un nouvel outil (« vérifier que toutes les images ont un texte alternatif », « exporter les tokens pour Figma ») ? **Demande à l'IA de le créer**, puis d'en faire une commande. Ton rôle : décider de ce que l'outil doit vérifier.

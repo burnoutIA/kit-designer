@@ -18,20 +18,21 @@ Un design system complet (tokens → atomes → molécules → organismes → te
 
 ## Les outils (les « tools »)
 
-**L'IA se trompe, les outils la rattrapent** : elle lance `npm run check`, lit les erreurs, se corrige. C'est ce qui en fait un agent ([antisèche](../ANTISECHE.md)).
+**L'IA se trompe, les outils la rattrapent** : après chaque modification, elle lance la vérification, lit les erreurs, se corrige. C'est ce qui en fait un agent ([antisèche](../ANTISECHE.md)).
 
-| Commande | Ce qu'elle fait |
-|---|---|
-| `npm start` | Le catalogue en direct (prépare aussi tokens, icônes et inventaire) |
-| `npm run check` | Tout ce qui suit, d'un coup. L'IA le lance après chaque modification |
-| `npm run tokens` | Transforme les tokens JSON en variables CSS |
-| `npm run icons` | Nettoie les SVG de `src/atoms/icon/svg/` et génère le jeu d'icônes |
-| `npm run inventory` | Régénère `INVENTAIRE.md` |
-| `npm run lint` | Le garde-fou : valeurs en dur, tokens et classes inventés, composant qui en modifie un autre, page qui oublie un style, SVG avec couleur en dur |
-| `npm run contrast` | Contrastes texte/fond (WCAG AA), pour chaque thème |
-| `npm run budget` | Vérifie que les fichiers relus à chaque tâche restent courts |
+Toi, tu n'as **jamais besoin du terminal** : tout passe par des commandes du chat.
 
-Les fichiers générés (`tokens.css`, `INVENTAIRE.md`, `icon.html`…) ne sont pas dans Git : `npm start` ou `npm run check` les recrée.
+| Tu tapes | Ce qui se passe | En coulisses (ce que l'IA lance) |
+|---|---|---|
+| `/catalogue` | Ouvre le catalogue, le cours et la doc, mis à jour en direct | `npm start` |
+| `/verifier` | Vérifie tout et t'explique les problèmes en langage de designer | `npm run check` |
+
+Ce que vérifie `/verifier` :
+- **le garde-fou** : valeurs en dur, tokens et classes inventés, composant qui en modifie un autre, page qui oublie un style, icône avec une couleur en dur ;
+- **les contrastes** texte/fond (WCAG AA), pour chaque thème ;
+- **la taille** des fichiers que l'IA relit à chaque tâche.
+
+Les outils eux-mêmes sont des scripts, dans `scripts/`. Tu n'as pas à les lire : si tu veux une vérification de plus, décris-la à l'IA, elle écrira l'outil.
 
 ## Quand l'IA se trompe
 

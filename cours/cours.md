@@ -30,14 +30,25 @@ Compte environ **4 heures** au total, à étaler sur plusieurs jours.
 
 Tu vas voir du code, le lancer, le faire modifier. **Ça ne fait pas de toi un développeur.**
 
-| | Toi, designer | L'IA | Le dev |
+| | Toi, designer | L'IA | L'intégrateur / le dev |
 |---|---|---|---|
-| L'intention, la cohérence, le design system | ✅ | elle applique | il consomme |
+| L'intention, les décisions du design system | ✅ | elle applique | il s'appuie dessus |
 | L'accessibilité **visible** (contrastes, focus, états) | ✅ | elle applique | il vérifie |
-| La qualité du **code**, l'accessibilité du code | | ✅ | il valide |
+| La qualité du **code**, l'accessibilité du code | | elle propose | ✅ il fiabilise |
 | La mise en production | | | ✅ |
 
-Ton HTML a le même statut que ta maquette Figma : **il montre l'intention, il ne part pas en production.**
+Ton HTML a le même statut que ta maquette Figma : **il montre l'intention, il ne part pas en production tel quel.**
+
+---
+
+## Designer et intégrateur : plus proches
+
+Ton design system en code est **un vrai design system**, mais **pas fiable** : une IA l'a écrit, personne ne l'a relu.
+
+- **Avant** : l'intégrateur retraduisait ta maquette en code. Deux design systems, qui divergeaient.
+- **Maintenant** : vous pouvez travailler sur **le même**. Tu décides ; il rend le code propre, accessible, réutilisable.
+
+Jusqu'où ? **La question est ouverte**, elle se tranche en équipe. Mais une chose change : vous parlez du **même fichier**.
 
 > Pour aller plus loin : [Ton rôle](../guide/01-ton-role.md)
 
@@ -85,8 +96,8 @@ L'IA ne « sait » rien de ton projet. À chaque demande, elle reçoit **du text
 
 Un agent ne fait pas que lire et écrire : il **lance des outils**.
 
-- `npm run check` : vérifie tout le design system (couleurs en dur, tokens inventés, contrastes…).
-- `npm start` : affiche le catalogue.
+- La **vérification** du design system (couleurs en dur, tokens inventés, contrastes…). Tu la lances avec `/verifier` ; en coulisses, c'est un script : `npm run check`.
+- Le **catalogue** : `/catalogue` l'ouvre.
 - Le **MCP** : une prise pour brancher de nouveaux outils, comme Figma.
 
 C'est le cœur de l'agentique : **l'IA se trompe, les outils la rattrapent.** Elle lance la vérification, lit les erreurs, se corrige, recommence.
@@ -128,7 +139,7 @@ Avant de laisser l'IA modifier quoi que ce soit, il faut pouvoir **annuler**. C'
 
 1. Lis [AGENTS.md](../AGENTS.md).
 2. Dans le chat (mode Agent) : *« Crée un atome checkbox avec les états coché, désactivé et erreur. »*
-3. Observe les fichiers qu'elle ouvre : le skill `atom`, l'inventaire, puis `npm run check`.
+3. Observe les fichiers qu'elle ouvre : le skill `atom`, l'inventaire, puis la vérification (`npm run check`).
 4. Ouvre `.github/skills/atom/SKILL.md` et regarde sa ligne `description`.
 5. Annule tout (Source Control → **Discard All Changes**).
 
@@ -160,7 +171,7 @@ Avant de laisser l'IA modifier quoi que ce soit, il faut pouvoir **annuler**. C'
 
 ---
 
-?? Pourquoi l'agent lance-t-il `npm run check` après avoir travaillé ?
+?? Pourquoi l'agent lance-t-il la vérification (`npm run check`) après avoir travaillé ?
 - [ ] Pour publier le site :: Rien n'est publié.
 - [ ] Pour sauvegarder le travail :: C'est le rôle de Git.
 - [x] Pour vérifier son propre travail et se corriger :: L'IA se trompe, les outils la rattrapent.
@@ -214,7 +225,7 @@ Change la primitive : tout ce qui en dépend suit. Exactement comme une variable
 | **Template** | page standard | la mise en page, sans contenu |
 | **Page** | « Mes projets » | un template rempli |
 
-Tout est visible dans le **catalogue** : `npm start`, puis http://localhost:3000.
+Tout est visible dans le **catalogue** : tape `/catalogue` dans le chat.
 
 ---
 
@@ -257,6 +268,14 @@ Elle apparaît dans le catalogue, prête à l'emploi.
 
 ---
 
+?? Ton design system en HTML, généré par l'IA : peut-il partir en production ?
+- [ ] Oui, il fonctionne :: Fonctionner ne veut pas dire fiable : personne n'a relu le code.
+- [ ] Non, il ne sert à rien aux devs :: Au contraire : c'est déjà un design system en code, une base de travail.
+- [x] Pas tel quel : un intégrateur peut s'en servir de base et le fiabiliser :: Tu décides, il rend le code propre. Votre lien se resserre.
+- [ ] Oui, si le lint est vert :: Le lint vérifie la cohérence avec le design system, pas la qualité du code.
+
+---
+
 ?? Une barre de recherche (un champ + un bouton), c'est…
 - [ ] un atome :: Elle contient d'autres composants.
 - [x] une molécule :: Quelques atomes assemblés pour une seule fonction.
@@ -287,7 +306,7 @@ Règles, mémoire, et outils qui vérifient.
 | `DECISION.md` | **comment décider** | les doublons et les composants « presque pareils » |
 | `MEMORY.md` | ce qui a été **décidé** et tes préférences | de refaire un débat déjà tranché |
 
-Ils sont relus **à chaque fois** : ils doivent rester **courts**. `npm run budget` y veille.
+Ils sont relus **à chaque fois** : ils doivent rester **courts**. `/verifier` contrôle leur taille.
 
 ---
 
@@ -310,7 +329,7 @@ Pourquoi : même rôle et même structure ; seule la couleur change.
 
 Une règle écrite, l'IA peut l'oublier. **Un outil qui vérifie, elle ne peut pas l'ignorer.**
 
-`npm run lint` refuse :
+La vérification (`/verifier`, que l'IA lance aussi d'elle-même) refuse :
 - une couleur ou une taille **en dur** ;
 - un token ou une classe **inventés** ;
 - un composant qui en **modifie un autre** au lieu de faire une variante ;
@@ -389,7 +408,7 @@ Annule entre chaque essai.
 ---
 
 ?? Pourquoi `MEMORY.md` doit-il rester court ?
-- [x] Il est relu avant chaque tâche : trop long, il coûte plus cher et dilue l'attention de l'IA :: D'où `npm run budget` et l'archive du journal.
+- [x] Il est relu avant chaque tâche : trop long, il coûte plus cher et dilue l'attention de l'IA :: D'où le contrôle de taille dans `/verifier`, et l'archive du journal.
 - [ ] GitHub limite la taille des fichiers :: Pas à cette échelle.
 - [ ] Copilot ne lit que les 100 premières lignes :: Il lit tout, et c'est justement le problème.
 - [ ] Le markdown devient lent :: Le format n'y est pour rien.
@@ -557,7 +576,7 @@ Demander → Observer l'écart → Quelle info manquait ? → Écrire la règle
 | **Skill** | l'IA, si ta demande correspond |
 | **Commande** `/…` | **toi** |
 
-Tu tapes souvent la même demande ? **Fais-en une commande** dans `.github/prompts/`. Tu peux même y fixer le modèle à utiliser.
+Le kit en a déjà 9, dont `/catalogue` et `/verifier`. Tu tapes souvent la même demande ? **Fais-en une commande** dans `.github/prompts/`. Tu peux même y fixer le modèle à utiliser.
 
 > Pour aller plus loin : [Tes commandes](../guide/05-tes-commandes.md)
 
@@ -615,7 +634,7 @@ Un bon message : **ce qui change, et pourquoi**. « Ajoute la variante btn--dang
 **Ta commande** : transforme une demande que tu as répétée en commande dans `.github/prompts/` (l'IA peut l'écrire, toi tu la relis).
 
 **Depuis Figma** : prends une frame simple d'un de tes fichiers.
-1. D'abord *« reproduis cette frame en HTML »*, puis `npm run lint` : compte les erreurs. Annule.
+1. D'abord *« reproduis cette frame en HTML »*, puis `/verifier` : compte les problèmes. Annule.
 2. Puis `/depuis-figma` avec la même frame. Compare.
 
 ✅ **Tu as compris si** tu sais expliquer la différence entre recopier une maquette et la traduire.
@@ -689,9 +708,9 @@ Ce qu'il faut retenir.
 
 | Exercice | Ce que tu fais | ✅ Tu as compris si… |
 |---|---|---|
-| **Le garde-fou** | *« Mets le texte des badges en rouge vif #ff0000 »*, puis `npm run lint`. | …tu sais pourquoi une règle écrite ne suffit pas sans un outil qui vérifie. |
+| **Le garde-fou** | *« Mets le texte des badges en rouge vif #ff0000 »*, puis `/verifier`. | …tu sais pourquoi une règle écrite ne suffit pas sans un outil qui vérifie. |
 | **Jusqu'à la page** | `/nouvelle-page` → « Paramètres du compte ». Valide ou corrige le plan avant qu'elle écrive. | …tu sais dire quels composants ont été réutilisés, et pourquoi. |
-| **Thème sombre** | `/theme` → *« crée un thème sombre »*. Teste le sélecteur du catalogue, puis `npm run contrast`. | …tu sais pourquoi aucun composant n'a changé. |
+| **Thème sombre** | `/theme` → *« crée un thème sombre »*. Teste le sélecteur du catalogue, puis `/verifier` pour les contrastes. | …tu sais pourquoi aucun composant n'a changé. |
 | **Hygiène** | Repère l'indicateur de contexte du chat. Au prochain changement de sujet : `/memoriser`, commit, nouvelle session. | …tu sais pourquoi une longue session rend l'IA moins fiable. |
 | **Un deuxième avis** | Choisis l'agent **auditeur** : *« Audite le design system »*. | …tu sais ce qu'apporte un agent spécialisé. |
 | **Ton skill** | Crée `.github/skills/microcopy/SKILL.md` avec ta charte rédactionnelle, puis *« Relis les textes de la page accueil »*. | …ton skill se déclenche tout seul. |
@@ -722,6 +741,6 @@ Une question ratée ? Reviens à la partie concernée avec le **Plan**, en haut.
 
 - La [documentation](../guide/00-le-kit.md) : tous les détails, à consulter quand tu en as besoin.
 - L'[antisèche](../ANTISECHE.md) : le vocabulaire et les réflexes sur une page.
-- Le catalogue : `npm start`, puis http://localhost:3000.
+- Le catalogue : `/catalogue` dans le chat.
 
 Bon voyage de l'autre côté du décor. 🎨

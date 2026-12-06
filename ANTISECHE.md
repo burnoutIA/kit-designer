@@ -21,7 +21,7 @@
 | **Lire** | Comprendre la demande et la situation | `AGENTS.md`, `INVENTAIRE.md`, `MEMORY.md`, skills, fichiers du projet |
 | **Planifier** | Décider quoi faire, dans quel ordre | `DECISION.md`, « propose-moi d'abord un plan » |
 | **Agir** | Modifier des fichiers, lancer des commandes, interroger Figma | Les **tools** et le **MCP** |
-| **Vérifier** | Contrôler son propre travail, lire les erreurs, se corriger | `npm run check` (lint, contrastes) |
+| **Vérifier** | Contrôler son propre travail, lire les erreurs, se corriger | La vérification (`/verifier`, ou l'IA d'elle-même) |
 | **Rendre compte** | Expliquer ce qui a été fait et décidé | Le résumé de fin, `MEMORY.md`, le diff Git |
 
 **Les trois niveaux d'autonomie dans Copilot** : *Ask* (répond seulement) → *Edit* (modifie les fichiers que tu désignes) → **Agent** (lit, agit et vérifie en boucle, sur tout le projet).
@@ -85,7 +85,7 @@ Un agent peut enchaîner dix actions. S'il part sur une mauvaise piste, l'erreur
 | **Tool** (outil) | Une action que l'IA peut déclencher : lire un fichier, lancer une commande, interroger Figma… | `npm run check`, `npm start`, les scripts de `scripts/` |
 | **MCP** | Une prise standard pour brancher de nouveaux outils à l'IA | Le serveur MCP Figma → [guide 6](guide/06-depuis-figma.md) |
 | **Permissions** | Ce que l'IA a le droit de faire sans te demander | Copilot demande avant de lancer certaines commandes : **lis avant d'accepter** |
-| **Lint** | Un outil qui vérifie automatiquement le respect des règles | `npm run lint` : valeurs en dur, tokens et classes inventés |
+| **Lint** | Un outil qui vérifie automatiquement le respect des règles | Dans `/verifier` : valeurs en dur, tokens et classes inventés |
 
 ## Les 11 réflexes
 

@@ -38,7 +38,7 @@ C'est exactement ce que fait la commande **`/depuis-figma`**.
 Les icônes ne se recopient pas à la main : elles ont leur propre circuit.
 1. Dans Figma, sélectionne l'icône → *Export* → **SVG**.
 2. Dépose le fichier dans `src/atoms/icon/svg/` (le nom Figma, même « Icon=Arrow Right.svg », est accepté).
-3. `npm run check` (ou rien du tout si `npm start` tourne) : le fichier est **renommé** (`arrow-right.svg`), **nettoyé** (taille fixe, styles et métadonnées retirés) et ses couleurs passent en `currentColor` : l'icône prendra la couleur du texte autour. Elle apparaît dans le catalogue, prête à être utilisée.
+3. Rien d'autre à faire si le catalogue tourne (sinon, `/verifier`) : le fichier est **renommé** (`arrow-right.svg`), **nettoyé** (taille fixe, styles et métadonnées retirés) et ses couleurs passent en `currentColor` : l'icône prendra la couleur du texte autour. Elle apparaît dans le catalogue, prête à être utilisée.
 
 Si ton icône avait plusieurs couleurs, l'outil te prévient : elle devient monochrome. C'est voulu, une icône d'interface suit la couleur de son texte.
 

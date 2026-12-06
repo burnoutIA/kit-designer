@@ -36,6 +36,7 @@ const TYPES = {
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
+  '.md': 'text/plain; charset=utf-8', // AGENTS.md, DECISION.md… s'affichent au lieu de se télécharger
 };
 
 function catalog() {

@@ -15,7 +15,7 @@ Une partie du brief est **déjà écrite** et envoyée à chaque demande : les r
 | **3. Les contraintes** | Qu'est-ce qui est imposé ou interdit ? | « Pas de nouvelle couleur de marque. Une confirmation est obligatoire. » |
 | **4. Les références** | Sur quoi s'appuyer ? | « Inspire-toi de la molécule form-field pour le message d'erreur. » + capture d'écran |
 | **5. Le livrable** | Qu'est-ce que j'attends exactement ? | « La variante du bouton + une modale de confirmation, visibles dans le catalogue. » |
-| **6. Le critère de réussite** | Comment je saurai que c'est bon ? | « `npm run check` passe, et je peux tester la suppression sur la page d'accueil. » |
+| **6. Le critère de réussite** | Comment je saurai que c'est bon ? | « `/verifier` ne signale rien, et je peux tester la suppression sur la page d'accueil. » |
 
 Il n'est pas nécessaire d'avoir les 6 à chaque fois : pour une petite demande, 1 et 2 suffisent. Plus la demande est grosse, plus il en faut.
 

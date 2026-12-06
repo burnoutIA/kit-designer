@@ -238,10 +238,10 @@ function buildDoc() {
 <body>
 <div class="doc">
   <nav class="doc__sidebar" aria-label="Sommaire">
-    <a class="doc__brand" href="#le-kit">Kit IA × Design</a>
+    <a class="doc__brand" href="#">Kit IA × Design</a>
     <div class="doc__links">
       <a class="btn btn--primary btn--sm" href="../cours/index.html">Le cours</a>
-      <a class="btn btn--secondary btn--sm" href="http://localhost:3000/" title="Nécessite npm start">Catalogue</a>
+      <a class="btn btn--secondary btn--sm" href="../index.html" title="Nécessite npm start">Catalogue</a>
     </div>
     ${nav.join('\n    ')}
   </nav>

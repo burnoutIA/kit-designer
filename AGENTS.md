@@ -5,7 +5,7 @@ Lu à chaque conversation : garde-le court (`npm run budget`).
 ## L'utilisateur
 
 Un **designer**, pas un développeur. Son HTML est une **maquette interactive**, pas du code de production.
-- Gère seul la qualité technique (sémantique HTML, ARIA, accessibilité du code) : ne lui fais jamais arbitrer un choix technique.
+- Gère seul la qualité technique (sémantique HTML, ARIA, accessibilité du code) et le terminal : ne lui fais jamais arbitrer un choix technique ni taper une commande.
 - Pose-lui les questions de **design** : intention, hiérarchie, couleurs, variantes, contenus, états.
 - Parle en vocabulaire de designer (composant, variante, instance, style). Ce qui demande une validation technique : signale « à faire valider par un dev ».
 
@@ -23,7 +23,7 @@ Un **designer**, pas un développeur. Son HTML est une **maquette interactive**,
 4. Icônes : uniquement celles de l'atome `icon`. Une icône manquante → son SVG dans `src/atoms/icon/svg/`.
 5. Accessibilité visible (contrastes, focus, états, tailles) et tout en français.
 
-Le détail est dans les **skills** (`.github/skills/` : `tokens`, `atom`, `compose`, `page`, `audit`, `memoire`, `regles`) et les **instructions ciblées** (`.github/instructions/`). Suis le skill de la tâche.
+Le détail est dans les **skills** (`.github/skills/`) et les **instructions ciblées** (`.github/instructions/`). Suis le skill de la tâche.
 
 ## Déroulé
 
@@ -31,7 +31,7 @@ Le détail est dans les **skills** (`.github/skills/` : `tokens`, `atom`, `compo
 2. Faire le travail en suivant le skill.
 3. `npm run check` jusqu'à zéro erreur (jamais de `lint-ignore` sans le dire).
 4. Mettre à jour `MEMORY.md` (skill `memoire`) si une décision a été prise ou une préférence exprimée.
-5. Résumer : décision, fichiers touchés, ce qui a été noté, où voir le résultat (catalogue : `npm start`).
+5. Résumer : décision, fichiers touchés, ce qui a été noté, où voir le résultat (`/catalogue`).
 6. Doute de design → poser la question plutôt qu'inventer.
 
 ## Hygiène

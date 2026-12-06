@@ -46,5 +46,5 @@ C'est tout l'intérêt de `MEMORY.md`, `INVENTAIRE.md` et des règles : grâce �
 
 - **Confidentialité** : ce que tu colles dans le chat part chez un fournisseur d'IA. Pas de données clients sensibles, pas de mots de passe, pas de documents sous NDA sans l'accord de ton client ou de ton employeur.
 - **Garde la main sur les permissions** : en mode Agent, Copilot te demande l'autorisation avant de lancer certaines commandes. Lis ce qu'il s'apprête à faire avant d'accepter. N'active pas l'approbation automatique « pour tout » tant que tu ne maîtrises pas ce qu'elle fait.
-- **Relis avant de valider** : l'IA est sûre d'elle, même quand elle se trompe. Le catalogue, `npm run check` et le diff Git sont tes moyens de vérifier.
+- **Relis avant de valider** : l'IA est sûre d'elle, même quand elle se trompe. Le catalogue, `/verifier` et le diff Git sont tes moyens de vérifier.
 - **Commit avant les grosses demandes** : c'est ton bouton « annuler » ([Git](07-git.md)).

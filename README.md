@@ -9,9 +9,10 @@ Le but n'est pas d'apprendre à coder. Le but est de **voir l'envers du décor**
 1. Installer **[VS Code](https://code.visualstudio.com/)** et **[Node.js](https://nodejs.org/)** (version LTS). Aucun autre paquet à installer.
 2. Dans VS Code, installer les extensions **GitHub Copilot** et **GitHub Copilot Chat**, puis se connecter avec son compte GitHub. L'offre gratuite suffit pour démarrer, avec un nombre de crédits limité.
 3. `Fichier → Ouvrir le dossier…` → le dossier du kit (celui qui contient ce README).
-4. Ouvrir le terminal (`Affichage → Terminal`) et taper `npm start`.
-5. Ouvrir **http://localhost:3000** : c'est le catalogue du design system. Il se met à jour tout seul.
-6. Ouvrir le chat Copilot (`Ctrl+Alt+I` / `Cmd+Ctrl+I`) et choisir le mode **Agent** en bas du chat.
+4. Ouvrir le chat Copilot (`Ctrl+Alt+I` / `Cmd+Ctrl+I`) et choisir le mode **Agent** en bas du chat.
+5. Taper **`/catalogue`**. L'IA lance le catalogue et te donne les liens (accepte quand elle demande à lancer une commande).
+
+Tu n'auras jamais besoin du terminal : tout passe par le chat.
 
 ## Par où commencer
 
@@ -22,7 +23,7 @@ Le but n'est pas d'apprendre à coder. Le but est de **voir l'envers du décor**
 | 3 | **L'antisèche** : le vocabulaire et les réflexes sur une page | [ANTISECHE.md](ANTISECHE.md) (aussi dans la documentation) |
 | 4 | **Le catalogue** : tokens, composants, pages | http://localhost:3000 |
 
-Sans serveur, le cours et la doc s'ouvrent aussi d'un double-clic sur `cours/index.html` et `docs/index.html`, une fois `npm run docs` lancé.
+Une fois `/catalogue` lancé au moins une fois, le cours et la doc s'ouvrent aussi d'un double-clic sur `cours/index.html` et `docs/index.html`.
 
 ## Ce que contient le kit
 
@@ -60,7 +61,7 @@ Les chapitres de la documentation :
 | `INVENTAIRE.md` | Tout ce qui existe (généré) |
 | [`.github/instructions/`](.github/instructions/) | Règles ciblées : composants, tokens |
 | [`.github/skills/`](.github/skills/) | Savoir-faire : `tokens`, `atom`, `compose`, `page`, `audit`, `memoire`, `regles` |
-| [`.github/prompts/`](.github/prompts/) | Les commandes `/nouvel-atome`, `/nouveau-composant`, `/nouvelle-page`, `/theme`, `/depuis-figma`, `/memoriser`, `/nouvelle-regle` |
+| [`.github/prompts/`](.github/prompts/) | Les commandes du chat (voir ci-dessous) |
 | [`.github/agents/`](.github/agents/) | L'agent `auditeur` |
 | [`.vscode/`](.vscode/) | Réglages de Copilot, extensions conseillées (dont Figma), tâches |
 
@@ -74,19 +75,23 @@ Les chapitres de la documentation :
 | [`src/atoms/icon/svg/`](src/atoms/icon/svg/) | Dépose ici les icônes exportées de Figma |
 | [`src/pages/`](src/pages/) | Les écrans complets |
 
-### Les outils
+### Les commandes du chat
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `npm start` | Le catalogue, le cours et la doc en direct |
-| `npm run check` | Régénère tout et vérifie tout (l'IA le lance après chaque modification) |
-| `npm run lint` | Le garde-fou : valeurs en dur, tokens et classes inventés, composant qui en modifie un autre… |
-| `npm run contrast` | Les contrastes texte/fond, pour chaque thème |
-| `npm run budget` | Vérifie que les fichiers relus à chaque tâche restent courts |
-| `npm run docs` | Régénère le cours et la documentation à partir des `.md` |
-| `npm run tokens` · `icons` · `inventory` | Une seule étape de la génération |
+| `/catalogue` | Ouvre le catalogue, le cours et la documentation |
+| `/verifier` | Vérifie tout le design system et explique les problèmes en langage de designer |
+| `/nouvel-atome` · `/nouveau-composant` · `/nouvelle-page` | Crée un composant ou une page, en réutilisant l'existant |
+| `/theme` | Change la marque ou crée un thème (sombre, autre client…) |
+| `/depuis-figma` | Traduit une maquette Figma dans le design system |
+| `/memoriser` | Note une préférence ou une décision dans la mémoire |
+| `/nouvelle-regle` | Transforme une correction en règle durable |
 
-Les scripts sont dans [`scripts/`](scripts/). Les fichiers générés (`tokens.css`, `INVENTAIRE.md`, `icon.html`, `docs/index.html`, `cours/index.html`…) ne sont pas dans Git : `npm start` ou `npm run check` les recrée. **On modifie toujours le `.md`, jamais le HTML généré.**
+### En coulisses
+
+Les commandes du chat font lancer à l'IA des outils (les « tools ») : des scripts dans [`scripts/`](scripts/), déclarés dans `package.json` (`npm start`, `npm run check`…). Tu n'as pas à les taper.
+
+Les fichiers générés (`tokens.css`, `INVENTAIRE.md`, `icon.html`, `docs/index.html`, `cours/index.html`…) ne sont pas dans Git : ils sont recréés automatiquement. **On modifie toujours le `.md`, jamais le HTML généré.**
 
 ## Liens utiles
 
