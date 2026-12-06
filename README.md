@@ -6,7 +6,7 @@ Le but n'est pas d'apprendre à coder. Le but est de **voir l'envers du décor**
 
 ## 0. À lire avant tout : le guide
 
-> 📌 Garde l'[**antisèche**](ANTISECHE.md) ouverte à côté : tout le vocabulaire (prompt, skill, tool, contexte, session, compactage…) et les 10 réflexes, sur une page.
+> 📌 Garde l'[**antisèche**](ANTISECHE.md) ouverte à côté : tout le vocabulaire (agentique, prompt, skill, tool, contexte, session, compactage…) et les 11 réflexes, sur une page.
 
 | Chapitre | En une phrase |
 |---|---|
@@ -244,7 +244,7 @@ Prends un écran que tu as déjà dessiné dans Figma. Objectif : l'obtenir ici 
 
 ```
 kit-designer/
-├── ANTISECHE.md                 ← le vocabulaire et les 10 réflexes
+├── ANTISECHE.md                 ← l'agentique, le vocabulaire et les réflexes
 ├── AGENTS.md                    ← le « prompt système »
 ├── DECISION.md                  ← réutiliser → variante → nouveau
 ├── INVENTAIRE.md                ← GÉNÉRÉ : tout ce qui existe
