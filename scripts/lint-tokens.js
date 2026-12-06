@@ -10,6 +10,8 @@
  *   ✖ composant qui redéfinit les classes d'un AUTRE composant (au lieu d'une variante)
  *   ✖ classe CSS hors du bloc du composant (toutes les classes de .card commencent par .card)
  *   ✖ classe utilisée dans un HTML mais définie nulle part (l'IA a « inventé » un composant)
+ *   ✖ page qui utilise un composant sans charger son CSS (rendu cassé)
+ *   ✖ SVG avec une couleur ou une taille en dur (les icônes passent par l'atome icon)
  *   ⚠ composant qui utilise un token PRIMITIF au lieu d'un SÉMANTIQUE
  *   ⚠ font-weight / line-height / opacity écrits en chiffres
  *
@@ -84,16 +86,16 @@ function lintFile(file) {
       const prop = m[1].toLowerCase();
       const value = m[2];
       const hex = value.match(HEX);
-      if (hex) report('error', rel, n, `couleur en dur "${hex[0]}" → utilise un token var(--color-…)`);
+      if (hex) report('error', rel, n, `couleur "${hex[0]}" détachée du design system (comme un calque sans variable dans Figma) → utilise une couleur du design system : var(--color-…), voir INVENTAIRE.md`);
       const fn = value.match(COLOR_FUNC);
-      if (fn) report('error', rel, n, `couleur en dur "${fn[1]}(…)" → utilise un token var(--color-…)`);
+      if (fn) report('error', rel, n, `couleur "${fn[1]}(…)" détachée du design system → utilise une couleur du design system : var(--color-…), voir INVENTAIRE.md`);
       const named = value.match(NAMED_COLORS);
-      if (named && !value.includes('var(')) report('error', rel, n, `couleur nommée "${named[0]}" → utilise un token var(--color-…)`);
+      if (named && !value.includes('var(')) report('error', rel, n, `couleur "${named[0]}" détachée du design system → utilise une couleur du design system : var(--color-…), voir INVENTAIRE.md`);
       for (const u of value.matchAll(UNIT)) {
-        if (parseFloat(u[1]) !== 0) report('error', rel, n, `dimension en dur "${u[0].trim()}" → utilise un token (space, size, radius, font-size…)`);
+        if (parseFloat(u[1]) !== 0) report('error', rel, n, `valeur "${u[0].trim()}" détachée du design system → utilise un espacement, une taille, un arrondi ou une taille de texte du design system : var(--space-…), var(--size-…), var(--radius-…), var(--font-…)`);
       }
       if (NUMERIC_PROPS.test(prop) && /^\s*-?\d*\.?\d+\s*$/.test(value)) {
-        report('warn', rel, n, `${prop}: ${value.trim()} écrit en chiffre → il existe sûrement un token pour ça`);
+        report('warn', rel, n, `${prop}: ${value.trim()} écrit en chiffre → utilise la valeur prévue du design system (var(--font-…), var(--opacity-…))`);
       }
     }
 
@@ -101,9 +103,9 @@ function lintFile(file) {
       const name = m[1];
       const token = tokens.get(name);
       if (!token && !localVars.has(name)) {
-        report('error', rel, n, `le token "--${name}" n'existe pas (inventé ?) → vérifie tokens/semantic.json`);
+        report('error', rel, n, `la variable "--${name}" n'existe pas dans le design system (inventée ?) → choisis-en une dans INVENTAIRE.md, ou crée-la d'abord dans tokens/`);
       } else if (token && token.tier === 'primitive' && isComponentOrPage) {
-        report('warn', rel, n, `"--${name}" est une primitive → préfère un token sémantique (ou crée-le)`);
+        report('warn', rel, n, `"--${name}" est une valeur brute du nuancier → utilise plutôt un token d'usage (sémantique), ou crée-le`);
       }
     }
   });
@@ -129,11 +131,11 @@ for (const c of components) {
   }
   if (c.css === null) continue;
   if (!c.block) {
-    report('error', `${c.rel}/${c.name}.css`, c.selectors[0]?.line || 0, `le premier sélecteur doit être la classe du composant (ex. .${c.name})`);
+    report('error', `${c.rel}/${c.name}.css`, c.selectors[0]?.line || 0, `le composant doit commencer par sa propre classe (ex. .${c.name})`);
     continue;
   }
   if (owners.has(c.block)) {
-    report('error', `${c.rel}/${c.name}.css`, c.selectors[0].line, `la classe .${c.block} est le bloc de DEUX composants : ${owners.get(c.block).rel} et ${c.rel} → même rôle ? Garde-en un seul et fais une variante (voir DECISION.md).`);
+    report('error', `${c.rel}/${c.name}.css`, c.selectors[0].line, `deux composants pour le même rôle : .${c.block} est défini par ${owners.get(c.block).rel} et par ${c.rel} → garde-en un seul et fais une variante (DECISION.md)`);
   } else {
     owners.set(c.block, c);
   }
@@ -144,16 +146,16 @@ for (const c of components) {
     const file = `${c.rel}/${c.name}.css`;
     const first = firstClass(selector);
     if (!first) {
-      report('warn', file, line, `sélecteur global "${selector}" dans un composant → préfère .${c.block}…`);
+      report('warn', file, line, `"${selector}" s'applique à toute la page, pas seulement à ce composant → préfère .${c.block}…`);
       continue;
     }
     const base = blockOf(first);
     if (base === c.block) continue;
     const other = owners.get(base);
     if (other) {
-      report('error', file, line, `"${selector}" modifie .${base}, qui appartient à ${other.rel} → ajoute une variante .${base}--… dans ce composant-là (voir DECISION.md), ou ajuste seulement la mise en page via ".${c.block} .${base}"`);
+      report('error', file, line, `"${selector}" modifie le composant ${other.name} depuis ${c.name} (comme détacher une instance dans Figma) → ajoute une variante .${base}--… dans ${other.rel} (DECISION.md), ou ajuste seulement sa place via ".${c.block} .${base}"`);
     } else {
-      report('error', file, line, `la classe .${first} n'appartient pas au bloc .${c.block} → renomme-la .${c.block}__… (élément) ou .${c.block}--… (variante)`);
+      report('error', file, line, `la classe .${first} n'est pas rattachée au composant ${c.name} → nomme-la .${c.block}__… (une partie du composant) ou .${c.block}--… (une variante)`);
     }
   }
 }
@@ -169,9 +171,54 @@ for (const { rel, html } of htmlSources) {
     if (!defined.has(cls)) {
       const base = blockOf(cls);
       const hint = owners.has(base)
-        ? `la variante/l'élément n'existe pas dans ${owners.get(base).rel} : ajoute-le là-bas`
-        : 'aucun composant ne la définit (inventée ?) → consulte INVENTAIRE.md';
+        ? `cette variante ou cette partie n'existe pas dans ${owners.get(base).rel} : ajoute-la là-bas d'abord`
+        : "aucun composant ne la définit (inventée ?) → choisis un composant dans INVENTAIRE.md, ou crée-le d'abord";
       report('error', rel, line, `classe .${cls} inconnue : ${hint}`);
+    }
+  }
+}
+
+// ── Pages : chaque composant utilisé doit avoir son CSS chargé ──
+const lineAt = (text, index) => text.slice(0, index).split('\n').length;
+for (const page of readPages()) {
+  const pageDir = path.posix.dirname(page.rel);
+  const linked = new Set();
+  for (const m of page.html.matchAll(/<link\b[^>]*>/gi)) {
+    if (!/rel\s*=\s*["']?stylesheet/i.test(m[0])) continue;
+    const href = (m[0].match(/href\s*=\s*["']([^"']+)["']/i) || [])[1];
+    if (!href || /^(https?:)?\/\//.test(href)) continue;
+    const target = href.startsWith('/') ? href.slice(1) : path.posix.normalize(path.posix.join(pageDir, href));
+    linked.add(target);
+    if (!fs.existsSync(path.join(ROOT, target))) {
+      report('error', page.rel, lineAt(page.html, m.index), `le style "${href}" n'existe pas → vérifie le chemin`);
+    }
+  }
+  for (const required of ['src/styles/tokens.css', 'src/styles/base.css']) {
+    if (!linked.has(required)) report('error', page.rel, 0, `la page ne charge pas ${required} → ajoute <link rel="stylesheet" href="${path.posix.relative(pageDir, required)}">`);
+  }
+  const missing = new Map();
+  for (const { cls, line } of htmlClasses(page.html)) {
+    const owner = owners.get(blockOf(cls));
+    if (!owner) continue;
+    const css = `${owner.rel}/${owner.name}.css`;
+    if (!linked.has(css) && !missing.has(css)) missing.set(css, { owner, line });
+  }
+  for (const [css, { owner, line }] of missing) {
+    report('error', page.rel, line, `la page utilise le composant ${owner.name} mais ne charge pas son style (rendu cassé) → ajoute <link rel="stylesheet" href="${path.posix.relative(pageDir, css)}">`);
+  }
+}
+
+// ── SVG : pas de couleur ni de taille en dur (passer par l'atome icon) ──
+for (const { rel, html: raw } of htmlSources) {
+  const html = raw.replace(/<mask\b[\s\S]*?<\/mask>/gi, (m) => m.replace(/[^\n]/g, ' ')); // les masques ont besoin de blanc/noir
+  for (const m of html.matchAll(/\s(fill|stroke|color|stop-color)\s*=\s*(["'])([^"']*)\2/gi)) {
+    if (!/^(currentColor|none|inherit|transparent|url\(.*\))$/i.test(m[3].trim())) {
+      report('error', rel, lineAt(html, m.index), `couleur "${m[3]}" écrite dans un SVG → utilise ${m[1]}="currentColor" : l'icône prendra la couleur du texte autour`);
+    }
+  }
+  for (const m of html.matchAll(/<svg\b[^>]*>/gi)) {
+    if (/\s(width|height)\s*=/.test(m[0])) {
+      report('error', rel, lineAt(html, m.index), `taille d'icône écrite dans le SVG → retire width/height et utilise la classe .icon (et .icon--sm / .icon--lg)`);
     }
   }
 }
