@@ -3,56 +3,56 @@
   "color": {
     "$type": "color",
     "text": {
-      "default": { "$value": "{color.neutral.900}", "$description": "Texte principal" },
-      "muted":   { "$value": "{color.neutral.600}", "$description": "Texte secondaire, aides, métadonnées" },
-      "inverse": { "$value": "{color.neutral.0}",   "$description": "Texte sur fond foncé" },
-      "link":    { "$value": "{color.brand.700}" },
-      "danger":  { "$value": "{color.red.700}" }
+      "default": {"$value": "{color.neutral.900}", "$description": "Texte principal"},
+      "muted": {"$value": "{color.neutral.600}", "$description": "Texte secondaire, aides, métadonnées"},
+      "inverse": {"$value": "{color.neutral.0}", "$description": "Texte sur fond foncé"},
+      "link": {"$value": "{color.brand.700}"},
+      "danger": {"$value": "{color.red.700}"}
     },
     "background": {
-      "page":    { "$value": "{color.neutral.50}",  "$description": "Fond général de la page" },
-      "surface": { "$value": "{color.neutral.0}",   "$description": "Fond des cartes, champs, header" },
-      "subtle":  { "$value": "{color.neutral.100}", "$description": "Fond légèrement teinté (survol, zones)" }
+      "page": {"$value": "{color.neutral.50}", "$description": "Fond général de la page"},
+      "surface": {"$value": "{color.neutral.0}", "$description": "Fond des cartes, champs, header"},
+      "subtle": {"$value": "{color.neutral.100}", "$description": "Fond légèrement teinté (survol, zones)"}
     },
     "border": {
-      "default": { "$value": "{color.neutral.200}" },
-      "strong":  { "$value": "{color.neutral.500}", "$description": "Bordure des champs de formulaire" },
-      "focus":   { "$value": "{color.brand.500}",   "$description": "Anneau de focus clavier" },
-      "danger":  { "$value": "{color.red.600}" }
+      "default": {"$value": "{color.neutral.200}"},
+      "strong": {"$value": "{color.neutral.500}", "$description": "Bordure des champs de formulaire"},
+      "focus": {"$value": "{color.brand.500}", "$description": "Anneau de focus clavier"},
+      "danger": {"$value": "{color.red.600}"}
     },
     "action": {
       "primary": {
-        "background":       { "$value": "{color.brand.600}" },
-        "background-hover": { "$value": "{color.brand.700}" },
-        "text":             { "$value": "{color.neutral.0}" }
+        "background": {"$value": "{color.brand.600}"},
+        "background-hover": {"$value": "{color.brand.700}"},
+        "text": {"$value": "{color.neutral.0}"}
       },
       "secondary": {
-        "background":       { "$value": "{color.neutral.0}" },
-        "background-hover": { "$value": "{color.neutral.100}" },
-        "text":             { "$value": "{color.neutral.900}" },
-        "border":           { "$value": "{color.neutral.300}" }
+        "background": {"$value": "{color.neutral.0}"},
+        "background-hover": {"$value": "{color.neutral.100}"},
+        "text": {"$value": "{color.neutral.900}"},
+        "border": {"$value": "{color.neutral.300}"}
       }
     },
     "feedback": {
       "success": {
-        "background": { "$value": "{color.green.100}" },
-        "text":       { "$value": "{color.green.700}" }
+        "background": {"$value": "{color.green.100}"},
+        "text": {"$value": "{color.green.700}"}
       },
       "danger": {
-        "background": { "$value": "{color.red.100}" },
-        "text":       { "$value": "{color.red.700}" }
+        "background": {"$value": "{color.red.100}"},
+        "text": {"$value": "{color.red.700}"}
       },
       "warning": {
-        "background": { "$value": "{color.amber.100}" },
-        "text":       { "$value": "{color.amber.800}" }
+        "background": {"$value": "{color.amber.100}"},
+        "text": {"$value": "{color.amber.800}"}
       },
       "info": {
-        "background": { "$value": "{color.brand.100}" },
-        "text":       { "$value": "{color.brand.800}" }
+        "background": {"$value": "{color.brand.100}"},
+        "text": {"$value": "{color.brand.800}"}
       },
       "neutral": {
-        "background": { "$value": "{color.neutral.100}" },
-        "text":       { "$value": "{color.neutral.700}" }
+        "background": {"$value": "{color.neutral.100}"},
+        "text": {"$value": "{color.neutral.700}"}
       }
     }
   },
@@ -60,98 +60,104 @@
     "$type": "dimension",
     "inset": {
       "$description": "Padding INTÉRIEUR d'un élément.",
-      "xs": { "$value": "{space.1}" },
-      "sm": { "$value": "{space.3}" },
-      "md": { "$value": "{space.4}" },
-      "lg": { "$value": "{space.6}" }
+      "xs": {"$value": "{space.1}"},
+      "sm": {"$value": "{space.3}"},
+      "md": {"$value": "{space.4}"},
+      "lg": {"$value": "{space.6}"}
     },
     "stack": {
       "$description": "Espace VERTICAL entre éléments empilés.",
-      "xs": { "$value": "{space.1}" },
-      "sm": { "$value": "{space.2}" },
-      "md": { "$value": "{space.4}" },
-      "lg": { "$value": "{space.8}" },
-      "xl": { "$value": "{space.12}" }
+      "xs": {"$value": "{space.1}"},
+      "sm": {"$value": "{space.2}"},
+      "md": {"$value": "{space.4}"},
+      "lg": {"$value": "{space.8}"},
+      "xl": {"$value": "{space.12}"}
     },
     "inline": {
       "$description": "Espace HORIZONTAL entre éléments côte à côte.",
-      "xs": { "$value": "{space.1}" },
-      "sm": { "$value": "{space.2}" },
-      "md": { "$value": "{space.4}" },
-      "lg": { "$value": "{space.8}" }
+      "xs": {"$value": "{space.1}"},
+      "sm": {"$value": "{space.2}"},
+      "md": {"$value": "{space.4}"},
+      "lg": {"$value": "{space.8}"}
     }
   },
   "size": {
     "$type": "dimension",
     "control": {
       "$description": "Hauteur des boutons et champs.",
-      "sm": { "$value": "{size.8}" },
-      "md": { "$value": "{size.10}" },
-      "lg": { "$value": "{size.12}" }
+      "sm": {"$value": "{size.8}"},
+      "md": {"$value": "{size.10}"},
+      "lg": {"$value": "{size.12}"}
     },
     "avatar": {
-      "sm": { "$value": "{size.8}" },
-      "md": { "$value": "{size.10}" },
-      "lg": { "$value": "{size.16}" }
+      "sm": {"$value": "{size.8}"},
+      "md": {"$value": "{size.10}"},
+      "lg": {"$value": "{size.16}"}
     },
-    "card-min":  { "$value": "{size.72}", "$description": "Largeur minimale d'une carte dans une grille" },
-    "content-max": { "$value": "{size.container}", "$description": "Largeur maximale du contenu" }
+    "icon": {
+      "$description": "Taille des icônes (atome icon).",
+      "sm": {"$value": "{size.4}"},
+      "md": {"$value": "{size.5}"},
+      "lg": {"$value": "{size.6}"}
+    },
+    "card-min": {"$value": "{size.72}", "$description": "Largeur minimale d'une carte dans une grille"},
+    "content-max": {"$value": "{size.container}", "$description": "Largeur maximale du contenu"}
   },
   "radius": {
     "$type": "dimension",
-    "control": { "$value": "{radius.md}" },
-    "card":    { "$value": "{radius.lg}" },
-    "pill":    { "$value": "{radius.full}" }
+    "control": {"$value": "{radius.md}"},
+    "card": {"$value": "{radius.lg}"},
+    "pill": {"$value": "{radius.full}"}
   },
   "border": {
     "width": {
       "$type": "dimension",
-      "default": { "$value": "{border-width.1}" },
-      "focus":   { "$value": "{border-width.2}" }
+      "default": {"$value": "{border-width.1}"},
+      "focus": {"$value": "{border-width.2}"}
     }
   },
   "font": {
     "body": {
-      "family":      { "$type": "fontFamily", "$value": "{font.family.sans}" },
-      "size":        { "$type": "dimension",  "$value": "{font.size.md}" },
-      "weight":      { "$type": "fontWeight", "$value": "{font.weight.regular}" },
-      "line-height": { "$type": "number",     "$value": "{font.line-height.normal}" }
+      "family": {"$type": "fontFamily", "$value": "{font.family.sans}"},
+      "size": {"$type": "dimension", "$value": "{font.size.md}"},
+      "weight": {"$type": "fontWeight", "$value": "{font.weight.regular}"},
+      "line-height": {"$type": "number", "$value": "{font.line-height.normal}"}
     },
     "label": {
-      "size":   { "$type": "dimension",  "$value": "{font.size.sm}" },
-      "weight": { "$type": "fontWeight", "$value": "{font.weight.medium}" }
+      "size": {"$type": "dimension", "$value": "{font.size.sm}"},
+      "weight": {"$type": "fontWeight", "$value": "{font.weight.medium}"}
     },
     "caption": {
-      "size": { "$type": "dimension", "$value": "{font.size.xs}" }
+      "size": {"$type": "dimension", "$value": "{font.size.xs}"}
     },
     "heading": {
-      "family":      { "$type": "fontFamily", "$value": "{font.family.sans}" },
-      "weight":      { "$type": "fontWeight", "$value": "{font.weight.bold}" },
-      "line-height": { "$type": "number",     "$value": "{font.line-height.tight}" },
+      "family": {"$type": "fontFamily", "$value": "{font.family.sans}"},
+      "weight": {"$type": "fontWeight", "$value": "{font.weight.bold}"},
+      "line-height": {"$type": "number", "$value": "{font.line-height.tight}"},
       "size": {
         "$type": "dimension",
-        "h1": { "$value": "{font.size.4xl}" },
-        "h2": { "$value": "{font.size.2xl}" },
-        "h3": { "$value": "{font.size.lg}" }
+        "h1": {"$value": "{font.size.4xl}"},
+        "h2": {"$value": "{font.size.2xl}"},
+        "h3": {"$value": "{font.size.lg}"}
       }
     },
     "code": {
-      "family": { "$type": "fontFamily", "$value": "{font.family.mono}" }
+      "family": {"$type": "fontFamily", "$value": "{font.family.mono}"}
     }
   },
   "elevation": {
     "$type": "shadow",
-    "card":   { "$value": "{shadow.sm}" },
-    "raised": { "$value": "{shadow.md}" }
+    "card": {"$value": "{shadow.sm}"},
+    "raised": {"$value": "{shadow.md}"}
   },
   "opacity": {
     "$type": "number",
-    "disabled": { "$value": "{opacity.50}" }
+    "disabled": {"$value": "{opacity.50}"}
   },
   "motion": {
     "$type": "duration",
     "duration": {
-      "default": { "$value": "{duration.fast}" }
+      "default": {"$value": "{duration.fast}"}
     }
   }
 }

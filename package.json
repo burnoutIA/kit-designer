@@ -5,11 +5,12 @@
   "description": "Design system pilotable par l'IA (GitHub Copilot) : tokens → atomes → molécules → organismes → templates → pages.",
   "scripts": {
     "tokens": "node scripts/build-tokens.js",
+    "icons": "node scripts/build-icons.js",
     "inventory": "node scripts/build-inventory.js",
     "lint": "node scripts/lint-tokens.js",
     "contrast": "node scripts/contrast.js",
-    "check": "node scripts/build-tokens.js && node scripts/build-inventory.js && node scripts/lint-tokens.js && node scripts/contrast.js",
-    "start": "node scripts/build-tokens.js && node scripts/build-inventory.js && node scripts/serve.js"
+    "check": "node scripts/build-tokens.js && node scripts/build-icons.js && node scripts/build-inventory.js && node scripts/lint-tokens.js && node scripts/contrast.js",
+    "start": "node scripts/build-tokens.js && node scripts/build-icons.js && node scripts/build-inventory.js && node scripts/serve.js"
   },
   "engines": {
     "node": ">=20"

@@ -1,5 +1,5 @@
 /* Molécule — Barre de recherche
-   Compose : atoms/input + atoms/button */
+   Compose : atoms/input + atoms/button + atoms/icon */
 .search-bar {
   display: flex;
   gap: var(--space-inline-sm);

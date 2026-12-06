@@ -6,9 +6,10 @@
  *   - affiche le catalogue (index.html) : tokens, atomes, molécules, organismes, templates, pages
  *   - régénère les tokens dès qu'un fichier tokens/*.json change
  *   - régénère INVENTAIRE.md dès qu'un composant change
+ *   - nettoie et ajoute au jeu d'icônes tout SVG déposé dans src/atoms/icon/svg/
  *   - recharge la page du navigateur dès qu'un fichier change (live reload)
  * Commande : npm start   (Ctrl+C pour arrêter)
- * Option   : LIVE_RELOAD=0 npm start  désactive le rechargement automatique
+ * Option   : LIVE_RELOAD=0 npm start  désactive le rechargement automatique (Windows PowerShell : $env:LIVE_RELOAD=0; npm start)
  */
 const http = require('http');
 const fs = require('fs');
@@ -103,7 +104,12 @@ const inventory = debounce(() => {
   const r = spawnSync(process.execPath, [path.join(__dirname, 'build-inventory.js')], { encoding: 'utf8' });
   if (r.status !== 0) process.stdout.write(r.stdout + r.stderr);
 }, 300);
-watch(path.join(ROOT, 'src'), () => {
+const icons = debounce(() => {
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'build-icons.js')], { encoding: 'utf8' });
+  process.stdout.write(r.stdout + r.stderr);
+}, 300);
+watch(path.join(ROOT, 'src'), (_, file) => {
+  if (file && /icon[\\/]svg[\\/]/.test(file)) return icons(); // un SVG ajouté → nettoyage + icon.html (qui relance la suite)
   notify();
   inventory();
 });
@@ -153,7 +159,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.on('error', (e) => {
-  if (e.code === 'EADDRINUSE') console.error(`✖ Le port ${PORT} est déjà pris. Essaie :  PORT=3001 npm start`);
+  if (e.code === 'EADDRINUSE') console.error(`✖ Le port ${PORT} est déjà pris (le catalogue tourne peut-être déjà dans un autre terminal).\n  Pour en utiliser un autre :  PORT=3001 npm start   (Mac/Linux)\n                              $env:PORT=3001; npm start   (Windows PowerShell)`);
   else console.error(e);
   process.exit(1);
 });

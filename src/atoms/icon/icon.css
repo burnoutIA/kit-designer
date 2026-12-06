@@ -1,0 +1,22 @@
+/* Atome — Icône
+   Les icônes sont des fichiers SVG dans src/atoms/icon/svg/ (export Figma accepté tel quel) :
+   npm run icons les nettoie et génère icon.html, où l'on copie l'icône à utiliser.
+   Elles prennent la couleur du texte autour (currentColor) ; leur taille vient des classes.
+   Tailles : .icon--sm, (md par défaut), .icon--lg */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  vertical-align: middle;
+}
+
+.icon--sm {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.icon--lg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
