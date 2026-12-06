@@ -26,7 +26,7 @@ Le but n'est pas d'apprendre à coder. Le but est de **voir l'envers du décor**
 1. Installer **[VS Code](https://code.visualstudio.com/)**.
 2. Installer **[Node.js](https://nodejs.org/)** version LTS : c'est ce qui fait tourner les petits scripts du projet. Aucun autre paquet à installer.
 3. Dans VS Code : installer les extensions **GitHub Copilot** et **GitHub Copilot Chat**, et se connecter avec son compte GitHub. L'offre gratuite suffit pour démarrer, avec un nombre de crédits limité.
-4. `Fichier → Ouvrir le dossier…` → choisir ce dossier `kit-ia-design`.
+4. `Fichier → Ouvrir le dossier…` → choisir le dossier du kit (celui qui contient ce README).
 5. Ouvrir le terminal (`Affichage → Terminal`) et taper :
    ```
    npm start
@@ -243,7 +243,7 @@ Prends un écran que tu as déjà dessiné dans Figma. Objectif : l'obtenir ici 
 ## 6. Arborescence
 
 ```
-kit-ia-design/
+kit-designer/
 ├── ANTISECHE.md                 ← le vocabulaire et les 10 réflexes
 ├── AGENTS.md                    ← le « prompt système »
 ├── DECISION.md                  ← réutiliser → variante → nouveau

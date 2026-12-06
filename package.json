@@ -1,5 +1,5 @@
 {
-  "name": "kit-ia-design",
+  "name": "kit-designer",
   "version": "1.0.0",
   "private": true,
   "description": "Design system pilotable par l'IA (GitHub Copilot) : tokens → atomes → molécules → organismes → templates → pages.",
