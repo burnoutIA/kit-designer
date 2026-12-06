@@ -19,7 +19,7 @@ L'IA repart de zéro à chaque conversation. [MEMORY.md](../../../MEMORY.md) est
 ## Quand NE PAS écrire
 
 - Ce qui se lit déjà ailleurs : liste des composants et classes (→ `INVENTAIRE.md`), règles générales (→ `AGENTS.md`, `DECISION.md`), valeurs des tokens (→ `tokens/*.json`).
-- Le détail de ce qui a été fait (fichiers modifiés, étapes) : c'est le rôle du résumé de fin de tâche, pas de la mémoire.
+- Le détail de ce qui a été fait (fichiers modifiés, étapes) : c'est le rôle du résumé de fin de tâche et des messages de commit, pas de la mémoire.
 - Les choses temporaires ou propres à une seule conversation (« on teste un rouge plus vif »).
 - Les suppositions : seulement ce qui a été **décidé** ou **dit** par l'utilisateur.
 
@@ -33,7 +33,10 @@ L'IA repart de zéro à chaque conversation. [MEMORY.md](../../../MEMORY.md) est
    - Préférence : une ligne, formulée comme une règle (« Pas d'ombre sur les cartes : bordure `--color-border-default` »).
    - Journal : une ligne de tableau `| date | composant | 🆕/🔁/✅ | raison courte |`.
    - **Dates absolues** (2026-12-06), jamais « hier » ou « la semaine dernière ».
-5. **Rester court** : si le fichier dépasse ~150 lignes, regrouper les lignes du journal anciennes et retirer ce qui est devenu évident dans le code.
+5. **Rester sous le budget** : MEMORY.md est relu avant **chaque** tâche. `npm run budget` échoue au-delà de 700 mots ou de 15 lignes de journal. Pour compacter :
+   - déplacer les lignes les plus anciennes du journal dans `MEMORY-ARCHIVE.md` (le créer au besoin ; il n'est **pas** relu à chaque tâche) ;
+   - fusionner les décisions qui se recoupent, retirer celles qui sont devenues évidentes dans le code ou l'inventaire ;
+   - ne jamais supprimer une préférence ou une décision encore valable : la reformuler plus court.
 6. **Dire à l'utilisateur ce qui a été noté**, en fin de réponse : « 📝 Noté dans MEMORY.md : … ». Il doit pouvoir corriger.
 
 ## Utiliser la mémoire

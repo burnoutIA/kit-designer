@@ -9,7 +9,8 @@
     "inventory": "node scripts/build-inventory.js",
     "lint": "node scripts/lint-tokens.js",
     "contrast": "node scripts/contrast.js",
-    "check": "node scripts/build-tokens.js && node scripts/build-icons.js && node scripts/build-inventory.js && node scripts/lint-tokens.js && node scripts/contrast.js",
+    "budget": "node scripts/budget.js",
+    "check": "node scripts/build-tokens.js && node scripts/build-icons.js && node scripts/build-inventory.js && node scripts/lint-tokens.js && node scripts/contrast.js && node scripts/budget.js",
     "start": "node scripts/build-tokens.js && node scripts/build-icons.js && node scripts/build-inventory.js && node scripts/serve.js"
   },
   "engines": {

@@ -13,7 +13,7 @@ description: Créer ou modifier un template (src/templates/) ou une page complè
 2. **Lister les organismes, molécules et atomes nécessaires** en partant de [INVENTAIRE.md](../../../INVENTAIRE.md). Pour chaque bloc de la page, appliquer [DECISION.md](../../../DECISION.md) (réutiliser / variante / nouveau) et présenter ce plan. Pour chaque manque, appliquer le skill [compose](../compose/SKILL.md) ou [atom](../atom/SKILL.md) **avant** d'écrire la page. Une page ne définit pas de nouveau composant et n'invente aucune classe.
 3. **Créer `src/pages/<nom>.html`** en copiant la structure de `src/pages/accueil.html` :
    - `<html lang="fr">`, `<title>Atelier — <Titre></title>` (le titre apparaît dans le catalogue) ;
-   - les `<link>` CSS **dans l'ordre** : `tokens.css`, `base.css`, puis atomes, molécules, organismes, template — uniquement ceux utilisés ;
+   - les `<link>` CSS **dans l'ordre** : `tokens.css`, `base.css`, puis atomes, molécules, organismes, template — uniquement ceux utilisés (le lint signale un oubli) ;
    - le HTML des composants **identique** à leurs exemples (`<nom>.html`).
 4. **Pas de `<style>` ni d'attribut `style=""`** dans une page. Si une mise en page manque, elle va dans le template.
 5. **Contenu réaliste** en français : vrais titres, vrais libellés, états variés (un badge « En retard », un champ en erreur…).

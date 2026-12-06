@@ -1,15 +1,14 @@
 ---
 applyTo: "src/**"
-description: Règles d'écriture des composants HTML/CSS du design system
+description: Conventions des composants et des pages du design system
 ---
-# Quand tu modifies un fichier de `src/`
+# Composants et pages (`src/`)
 
-- **Avant de créer** : vérifier `INVENTAIRE.md` et appliquer `DECISION.md` (réutiliser → variante → nouveau).
-- Un composant ne définit que ses propres classes ; une variante d'un autre composant se fait dans le fichier de ce composant.
-- Uniquement `var(--token-semantique)` pour les couleurs, espacements, tailles, rayons, typo, ombres, durées.
-- Vérifier l'existence de chaque token dans `tokens/semantic.json` **avant** de l'utiliser.
-- Ne jamais toucher `src/styles/tokens.css` (généré).
-- Un composant = un dossier `<nom>/` avec `<nom>.css` + `<nom>.html` (exemples, commençant par `<!-- description: ... -->`).
-- Classes BEM : `.bloc`, `.bloc__element`, `.bloc--variante`.
-- Réutiliser les classes des niveaux inférieurs au lieu de les réécrire.
-- Après modification : `npm run check`.
+- **Niveaux** : atoms → molecules → organisms → templates → pages. Un niveau n'utilise que les niveaux inférieurs (l'atome `icon` peut être utilisé partout).
+- **Un composant = un dossier** `src/<niveau>/<nom>/` avec :
+  - `<nom>.css` : commentaire d'en-tête (niveau, rôle, variantes, ce qu'il compose) ;
+  - `<nom>.html` : exemples, commençant par `<!-- description: … -->` (affichée dans le catalogue et l'inventaire).
+- **Classes** : `.bloc`, `.bloc__partie`, `.bloc--variante`. Dossiers et fichiers en minuscules avec tirets.
+- **Pages** (`src/pages/*.html`) : `tokens.css`, `base.css`, puis le CSS de chaque composant utilisé (le lint vérifie). Pas de `<style>` ni de `style=""`.
+- **Responsive** : `@media` dans le CSS du composant ou du template concerné ; c'est le seul endroit où un `px` est permis.
+- **Icônes** : copier la ligne de l'icône depuis `src/atoms/icon/icon.html`.

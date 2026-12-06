@@ -18,15 +18,7 @@ Un **atome** est la plus petite brique réutilisable. Il ne contient aucun autre
    - prévoir les états : `:hover`, `:focus-visible` (anneau `--color-border-focus`), `:disabled` / `[aria-disabled]`, erreur via `[aria-invalid="true"]` si pertinent ;
    - hauteur des contrôles interactifs : `--size-control-*` (cible tactile suffisante).
 5. **Écrire le HTML d'exemple** : une ligne `<!-- description: ... -->` (rôle, variantes, règle d'usage), puis un exemple par variante et par état important.
-6. **Accessibilité** : bon élément HTML natif (`button`, `input`, `a`…), nom accessible (texte, `aria-label` ou `label`), contraste suffisant.
+6. **Accessibilité** : bon élément HTML natif (`button`, `input`, `a`…), nom accessible (texte, `aria-label` ou `label`), contraste suffisant. Une icône vient de l'atome `icon` (s'il en manque une : son SVG dans `src/atoms/icon/svg/`).
 7. **Lancer `npm run check`** et corriger jusqu'à zéro erreur.
 8. **Mémoire** : ajouter une ligne au journal de [MEMORY.md](../../../MEMORY.md) (skill [memoire](../memoire/SKILL.md)).
 9. **Résumer** : décision, fichiers créés, variantes, tokens utilisés/créés, et « visible dans le catalogue → section Atomes ».
-
-## Checklist
-
-- [ ] Aucune valeur en dur, uniquement `var(--…)` sémantiques
-- [ ] États hover / focus-visible / disabled traités
-- [ ] Description présente dans le `.html`
-- [ ] `npm run check` passe
-- [ ] Décision annoncée et notée dans MEMORY.md

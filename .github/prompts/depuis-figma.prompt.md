@@ -15,6 +15,7 @@ Objectif : **traduire** cette maquette dans le design system existant, pas la re
    - Une variable Figma → le token sémantique correspondant.
    - Une valeur sans variable → le token le plus proche (indique l'écart), jamais la valeur brute.
    - Une instance de composant Figma → le composant existant équivalent.
+   - Une icône → une icône de l'atome `icon` ; si elle manque, exporte-la en SVG (ou demande-moi l'export) dans `src/atoms/icon/svg/`, jamais de SVG collé en ligne.
 3. **Lister les écarts à arbitrer** (valeurs sans token proche, composants sans équivalent, différences avec les règles de MEMORY.md) et **attendre mes réponses**.
 4. Après validation : créer ce qui manque (skills `tokens`, `atom`, `compose`), puis la page ou le composant (skill `page`). Jamais de valeur en dur.
 5. Lancer `npm run check` jusqu'à zéro erreur.

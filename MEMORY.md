@@ -3,7 +3,10 @@
 > L'IA ne se souvient de **rien** d'une conversation à l'autre. Ce fichier est sa mémoire : elle le relit au début de chaque tâche et le met à jour avec le skill `memoire`.
 > Tu peux le modifier à la main à tout moment, ce que tu écris ici fait foi.
 >
-> Ce fichier contient le **pourquoi** et les **préférences**. Le **quoi** (liste des composants) est dans [INVENTAIRE.md](INVENTAIRE.md), les **règles** dans [AGENTS.md](AGENTS.md) et [DECISION.md](DECISION.md).
+> Ce fichier contient le **pourquoi** et les **préférences**. Le **quoi** est dans [INVENTAIRE.md](INVENTAIRE.md), les **règles** dans [AGENTS.md](AGENTS.md) et [DECISION.md](DECISION.md).
+> Relu avant chaque tâche : il doit rester court (`npm run budget`). Le journal ancien part dans `MEMORY-ARCHIVE.md`.
+>
+> 💡 Les entrées ci-dessous sont des **exemples** posés à la création du kit. Garde, modifie ou supprime-les : cette mémoire doit devenir **la tienne**.
 
 ## Préférences de l'équipe
 
@@ -22,6 +25,7 @@
 ## Leçons et pièges
 
 - Le template `page-standard` utilise le bloc `.page` (pas `.page-standard`) : c'est voulu, les pages s'écrivent `<div class="page">`.
+- Les icônes viennent de fichiers SVG (`src/atoms/icon/svg/`), nettoyés par `npm run icons` : une icône exportée de Figma devient automatiquement monochrome (`currentColor`).
 - Les `@media` ne peuvent pas utiliser de variables CSS : c'est le seul endroit où des `px` sont permis.
 
 ## Journal des composants
@@ -32,3 +36,4 @@
 | 2026-12-06 | form-field, search-bar | 🆕 Création initiale | Composent label/input/button |
 | 2026-12-06 | card, site-header | 🆕 Création initiale | Blocs de la page d'accueil |
 | 2026-12-06 | page-standard, accueil | 🆕 Création initiale | Premier écran complet |
+| 2026-12-06 | icon | 🆕 Création | Jeu d'icônes géré par fichiers SVG, utilisé dans search-bar et accueil |
