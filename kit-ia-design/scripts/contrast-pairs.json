@@ -1,0 +1,21 @@
+{
+  "$description": "Paires texte / fond à vérifier (WCAG). min 4.5 pour du texte courant, 3 pour du gros texte ou des éléments d'interface.",
+  "pairs": [
+    { "text": "color-text-default", "background": "color-background-page", "min": 4.5 },
+    { "text": "color-text-default", "background": "color-background-surface", "min": 4.5 },
+    { "text": "color-text-muted", "background": "color-background-surface", "min": 4.5 },
+    { "text": "color-text-muted", "background": "color-background-page", "min": 4.5 },
+    { "text": "color-text-link", "background": "color-background-surface", "min": 4.5 },
+    { "text": "color-text-danger", "background": "color-background-surface", "min": 4.5 },
+    { "text": "color-action-primary-text", "background": "color-action-primary-background", "min": 4.5 },
+    { "text": "color-action-primary-text", "background": "color-action-primary-background-hover", "min": 4.5 },
+    { "text": "color-action-secondary-text", "background": "color-action-secondary-background", "min": 4.5 },
+    { "text": "color-feedback-success-text", "background": "color-feedback-success-background", "min": 4.5 },
+    { "text": "color-feedback-danger-text", "background": "color-feedback-danger-background", "min": 4.5 },
+    { "text": "color-feedback-warning-text", "background": "color-feedback-warning-background", "min": 4.5 },
+    { "text": "color-feedback-info-text", "background": "color-feedback-info-background", "min": 4.5 },
+    { "text": "color-feedback-neutral-text", "background": "color-feedback-neutral-background", "min": 4.5 },
+    { "text": "color-border-focus", "background": "color-background-surface", "min": 3 },
+    { "text": "color-border-strong", "background": "color-background-surface", "min": 3 }
+  ]
+}

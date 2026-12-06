@@ -1,0 +1,43 @@
+/* Template — Page standard
+   Structure : header (organisme) / contenu centré / pied de page
+   Ne contient PAS de contenu réel : seulement la mise en page. */
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  background: var(--color-background-page);
+}
+
+.page__main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-lg);
+  width: 100%;
+  max-width: var(--size-content-max);
+  margin-inline: auto;
+  padding-block: var(--space-stack-xl);
+  padding-inline: var(--space-inset-lg);
+}
+
+.page__intro {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.page__intro p {
+  color: var(--color-text-muted);
+}
+
+.page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-card-min), 1fr));
+  gap: var(--space-stack-md);
+}
+
+.page__footer {
+  padding: var(--space-inset-lg);
+  border-top: var(--border-width-default) solid var(--color-border-default);
+  color: var(--color-text-muted);
+  font-size: var(--font-caption-size);
+  text-align: center;
+}

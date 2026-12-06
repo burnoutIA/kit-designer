@@ -1,0 +1,11 @@
+{
+  "chat.useAgentsMdFile": true,
+  "chat.useAgentSkills": true,
+  "chat.promptFiles": true,
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "files.readonlyInclude": {
+    "src/styles/tokens.css": true,
+    "src/styles/tokens-doc.json": true
+  },
+  "editor.wordWrap": "on"
+}

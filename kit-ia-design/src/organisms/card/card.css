@@ -1,0 +1,38 @@
+/* Organisme — Carte projet
+   Compose : atoms/avatar + atoms/badge + atoms/button */
+.card {
+  display: grid;
+  gap: var(--space-stack-md);
+  padding: var(--space-inset-lg);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  background: var(--color-background-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-md);
+}
+
+.card__heading {
+  display: grid;
+  gap: var(--space-stack-xs);
+}
+
+.card__meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-caption-size);
+}
+
+.card__body {
+  color: var(--color-text-muted);
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline-md);
+}

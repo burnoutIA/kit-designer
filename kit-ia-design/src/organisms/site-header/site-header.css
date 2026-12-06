@@ -1,0 +1,39 @@
+/* Organisme — En-tête du site
+   Compose : logo + navigation + molecules/search-bar + atoms/avatar */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-lg);
+  padding-block: var(--space-inset-md);
+  padding-inline: var(--space-inset-lg);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+  background: var(--color-background-surface);
+}
+
+.site-header__logo {
+  color: var(--color-text-default);
+  font-size: var(--font-heading-size-h3);
+  font-weight: var(--font-heading-weight);
+  text-decoration: none;
+}
+
+.site-header__nav {
+  display: flex;
+  gap: var(--space-inline-md);
+}
+
+.site-header__link {
+  color: var(--color-text-muted);
+  font-weight: var(--font-label-weight);
+  text-decoration: none;
+}
+
+.site-header__link:hover,
+.site-header__link[aria-current="page"] {
+  color: var(--color-text-default);
+}
+
+.site-header .search-bar {
+  margin-inline-start: auto;
+  max-width: var(--size-card-min);
+}

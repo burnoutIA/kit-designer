@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier — Mes projets</title>
+  <!-- 1. Tokens, puis base -->
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <!-- 2. Atomes -->
+  <link rel="stylesheet" href="../atoms/button/button.css">
+  <link rel="stylesheet" href="../atoms/input/input.css">
+  <link rel="stylesheet" href="../atoms/badge/badge.css">
+  <link rel="stylesheet" href="../atoms/avatar/avatar.css">
+  <!-- 3. Molécules -->
+  <link rel="stylesheet" href="../molecules/search-bar/search-bar.css">
+  <!-- 4. Organismes -->
+  <link rel="stylesheet" href="../organisms/card/card.css">
+  <link rel="stylesheet" href="../organisms/site-header/site-header.css">
+  <!-- 5. Template -->
+  <link rel="stylesheet" href="../templates/page-standard/page-standard.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-header__logo" href="#">Atelier</a>
+      <nav class="site-header__nav" aria-label="Navigation principale">
+        <a class="site-header__link" href="#" aria-current="page">Projets</a>
+        <a class="site-header__link" href="#">Équipe</a>
+        <a class="site-header__link" href="#">Ressources</a>
+      </nav>
+      <form class="search-bar" role="search" onsubmit="return false">
+        <input class="input" type="search" placeholder="Rechercher…" aria-label="Rechercher">
+        <button class="btn btn--secondary" type="submit">OK</button>
+      </form>
+      <span class="avatar avatar--sm" aria-label="Mon compte">CD</span>
+    </header>
+
+    <main class="page__main">
+      <div class="page__intro">
+        <h1>Mes projets</h1>
+        <p>3 projets actifs cette semaine. Le prochain rendu est jeudi.</p>
+        <div>
+          <button class="btn btn--primary">Nouveau projet</button>
+        </div>
+      </div>
+
+      <div class="page__grid">
+        <article class="card">
+          <header class="card__header">
+            <span class="avatar" aria-hidden="true">CD</span>
+            <div class="card__heading">
+              <h3>Refonte du site vitrine</h3>
+              <p class="card__meta">Camille Durand · il y a 2 jours</p>
+            </div>
+          </header>
+          <p class="card__body">Nouvelle arborescence, nouvelles maquettes et migration des contenus.</p>
+          <footer class="card__footer">
+            <span class="badge badge--info">En cours</span>
+            <a class="btn btn--secondary btn--sm" href="#">Ouvrir</a>
+          </footer>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <span class="avatar" aria-hidden="true">YB</span>
+            <div class="card__heading">
+              <h3>Identité visuelle Brasserie</h3>
+              <p class="card__meta">Yanis Benali · hier</p>
+            </div>
+          </header>
+          <p class="card__body">Logo, palette et déclinaisons sur étiquettes et menus.</p>
+          <footer class="card__footer">
+            <span class="badge badge--warning">À valider</span>
+            <a class="btn btn--secondary btn--sm" href="#">Ouvrir</a>
+          </footer>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <span class="avatar" aria-hidden="true">LM</span>
+            <div class="card__heading">
+              <h3>Application de réservation</h3>
+              <p class="card__meta">Léa Martin · il y a 5 jours</p>
+            </div>
+          </header>
+          <p class="card__body">Parcours de réservation mobile, tests utilisateurs prévus.</p>
+          <footer class="card__footer">
+            <span class="badge badge--danger">En retard</span>
+            <a class="btn btn--secondary btn--sm" href="#">Ouvrir</a>
+          </footer>
+        </article>
+      </div>
+    </main>
+
+    <footer class="page__footer">Atelier · design system d'exemple</footer>
+  </div>
+</body>
+</html>

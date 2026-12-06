@@ -1,0 +1,33 @@
+/* Atome — Avatar (photo ou initiales)
+   Tailles : --sm, (md par défaut), --lg */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-feedback-info-background);
+  color: var(--color-feedback-info-text);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-heading-weight);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar--sm {
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+  font-size: var(--font-caption-size);
+}
+
+.avatar--lg {
+  width: var(--size-avatar-lg);
+  height: var(--size-avatar-lg);
+  font-size: var(--font-heading-size-h3);
+}

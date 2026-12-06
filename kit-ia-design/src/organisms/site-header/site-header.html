@@ -1,0 +1,14 @@
+<!-- description: Barre du haut de toutes les pages. Compose la molécule search-bar et l'atome avatar. Le lien de la page courante porte aria-current="page". -->
+<header class="site-header">
+  <a class="site-header__logo" href="#">Atelier</a>
+  <nav class="site-header__nav" aria-label="Navigation principale">
+    <a class="site-header__link" href="#" aria-current="page">Projets</a>
+    <a class="site-header__link" href="#">Équipe</a>
+    <a class="site-header__link" href="#">Ressources</a>
+  </nav>
+  <form class="search-bar" role="search" onsubmit="return false">
+    <input class="input" type="search" placeholder="Rechercher…" aria-label="Rechercher">
+    <button class="btn btn--secondary" type="submit">OK</button>
+  </form>
+  <span class="avatar avatar--sm" aria-label="Mon compte">CD</span>
+</header>

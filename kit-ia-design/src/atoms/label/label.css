@@ -1,0 +1,12 @@
+/* Atome — Label de formulaire */
+.label {
+  display: inline-block;
+  color: var(--color-text-default);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+}
+
+.label--required::after {
+  content: " *";
+  color: var(--color-text-danger);
+}

@@ -1,0 +1,36 @@
+/* Atome — <Nom lisible>
+   Rôle      : <à quoi il sert, en une phrase>
+   Variantes : .<nom>--<variante>
+   États     : :hover, :focus-visible, :disabled */
+.nom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-inline-sm);
+  min-height: var(--size-control-md);
+  padding-inline: var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: var(--color-background-surface);
+  color: var(--color-text-default);
+  font-family: var(--font-body-family);
+  font-size: var(--font-label-size);
+  transition: background-color var(--motion-duration-default) ease;
+}
+
+.nom:hover {
+  background: var(--color-background-subtle);
+}
+
+.nom:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-width-focus);
+}
+
+.nom:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.nom--variante {
+  /* … */
+}

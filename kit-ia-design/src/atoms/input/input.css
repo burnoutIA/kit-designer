@@ -1,0 +1,32 @@
+/* Atome — Champ de saisie
+   État d'erreur : aria-invalid="true" */
+.input {
+  width: 100%;
+  min-height: var(--size-control-md);
+  padding-inline: var(--space-inset-sm);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-background-surface);
+  color: var(--color-text-default);
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: 0;
+  border-color: var(--color-border-focus);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-border-danger);
+}
+
+.input:disabled {
+  opacity: var(--opacity-disabled);
+  background: var(--color-background-subtle);
+}

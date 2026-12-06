@@ -1,0 +1,12 @@
+<!-- description: Label + champ + aide. Compose les atomes label et input. En cas d'erreur, le message remplace l'aide et est relié au champ par aria-describedby. -->
+<div class="form-field">
+  <label class="label" for="ff-nom">Nom du projet</label>
+  <input class="input" id="ff-nom" type="text" placeholder="Refonte du site" aria-describedby="ff-nom-aide">
+  <p class="form-field__help" id="ff-nom-aide">Visible par toute l'équipe.</p>
+</div>
+<br>
+<div class="form-field">
+  <label class="label label--required" for="ff-mail">E-mail</label>
+  <input class="input" id="ff-mail" type="email" value="camille@" aria-invalid="true" aria-describedby="ff-mail-err">
+  <p class="form-field__error" id="ff-mail-err">Cette adresse e-mail est incomplète.</p>
+</div>

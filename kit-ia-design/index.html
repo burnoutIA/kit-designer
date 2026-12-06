@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue — Design system Atelier</title>
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <style>
+    /* Mise en forme du catalogue lui-même (ne fait pas partie du design system). */
+    .cat { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    .cat-nav {
+      position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto;
+      display: grid; align-content: start; gap: var(--space-stack-xs);
+      padding: var(--space-inset-lg); background: var(--color-background-surface);
+      border-right: var(--border-width-default) solid var(--color-border-default);
+    }
+    .cat-nav strong { margin-bottom: var(--space-stack-sm); }
+    .cat-nav a { color: var(--color-text-muted); text-decoration: none; padding-block: var(--space-inset-xs); }
+    .cat-nav a:hover { color: var(--color-text-default); }
+    .cat-nav .cat-sub { padding-inline-start: var(--space-inset-sm); font-size: var(--font-label-size); }
+    .cat-theme { margin-top: var(--space-stack-md); display: grid; gap: var(--space-stack-xs); }
+    .cat-main { display: grid; align-content: start; gap: var(--space-stack-xl); padding: var(--space-stack-xl) var(--space-inset-lg); max-width: 1100px; }
+    .cat-section { display: grid; gap: var(--space-stack-md); scroll-margin-top: var(--space-stack-lg); }
+    .cat-lead { color: var(--color-text-muted); }
+    .cat-item {
+      display: grid; gap: var(--space-stack-sm); padding: var(--space-inset-lg);
+      background: var(--color-background-surface); border: var(--border-width-default) solid var(--color-border-default);
+      border-radius: var(--radius-card); scroll-margin-top: var(--space-stack-lg);
+    }
+    .cat-item h3 code { font-size: var(--font-label-size); color: var(--color-text-muted); font-weight: var(--font-body-weight); }
+    .cat-preview {
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inline-md);
+      padding: var(--space-inset-lg); border-radius: var(--radius-control);
+      background: var(--color-background-page); border: var(--border-width-default) dashed var(--color-border-default);
+    }
+    .cat-preview > * { max-width: 100%; }
+    .cat-preview--block { display: block; }
+    details summary { cursor: pointer; color: var(--color-text-muted); font-size: var(--font-label-size); }
+    pre { overflow: auto; padding: var(--space-inset-md); background: var(--color-background-subtle); border-radius: var(--radius-control); font-size: var(--font-caption-size); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--font-label-size); }
+    th:first-child { width: 72px; }
+    th:nth-child(2) { width: 38%; }
+    th, td { text-align: left; padding: var(--space-inset-xs) var(--space-inset-sm); border-bottom: var(--border-width-default) solid var(--color-border-default); vertical-align: middle; }
+    th { color: var(--color-text-muted); font-weight: var(--font-label-weight); }
+    td code { font-size: var(--font-caption-size); }
+    .sw { width: 40px; height: 28px; border-radius: var(--radius-control); border: var(--border-width-default) solid var(--color-border-default); }
+    .bar { height: 12px; background: var(--color-action-primary-background); border-radius: var(--radius-control); }
+    .rad { width: 40px; height: 28px; background: var(--color-feedback-info-background); border: var(--border-width-focus) solid var(--color-action-primary-background); }
+    .shd { width: 40px; height: 28px; background: var(--color-background-surface); border-radius: var(--radius-control); }
+    .tier { font-size: var(--font-caption-size); }
+    .cat-pages { display: grid; gap: var(--space-stack-sm); }
+  </style>
+</head>
+<body>
+  <div class="cat">
+    <nav class="cat-nav" id="nav" aria-label="Sommaire du catalogue"><strong>Atelier DS</strong></nav>
+    <main class="cat-main" id="app"><p>Chargement…</p></main>
+  </div>
+
+  <script>
+    const app = document.getElementById('app');
+    const nav = document.getElementById('nav');
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+    function preview(t) {
+      const v = `var(--${t.name})`;
+      if (t.type === 'color') return `<div class="sw" style="background:${v}"></div>`;
+      if (/^(space|size)/.test(t.path)) return `<div class="bar" style="width:min(${v}, 200px)"></div>`;
+      if (/^radius/.test(t.path)) return `<div class="rad" style="border-radius:${v}"></div>`;
+      if (t.type === 'shadow') return `<div class="shd" style="box-shadow:${v}"></div>`;
+      if (/size/.test(t.path) && t.type === 'dimension') return `<span style="font-size:${v}">Aa</span>`;
+      if (t.type === 'fontWeight') return `<span style="font-weight:${v}">Aa</span>`;
+      if (t.type === 'fontFamily') return `<span style="font-family:${v}">Aa</span>`;
+      return '';
+    }
+
+    function tokenTable(list, themes) {
+      const themeCols = themes.map((th) => `<th>Thème ${esc(th)}</th>`).join('');
+      const rows = list.map((t) => `
+        <tr title="${esc(t.description)}">
+          <td>${preview(t)}</td>
+          <td><code>--${esc(t.name)}</code></td>
+          <td><code>${esc(t.css)}</code></td>
+          <td><code>${esc(t.resolved)}</code></td>
+          ${themes.map((th) => `<td><code>${t.themes[th] ? esc(t.themes[th].resolved) : ''}</code></td>`).join('')}
+        </tr>`).join('');
+      return `<table><thead><tr><th></th><th>Variable CSS</th><th>Valeur</th><th>Résultat</th>${themeCols}</tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function groupBy(list, key) {
+      return list.reduce((acc, t) => ((acc[key(t)] ||= []).push(t), acc), {});
+    }
+
+    async function main() {
+      let doc, cat;
+      try {
+        [doc, cat] = await Promise.all([
+          fetch('/src/styles/tokens-doc.json').then((r) => r.json()),
+          fetch('/api/catalog').then((r) => r.json()),
+        ]);
+      } catch (e) {
+        app.innerHTML = '<p>Impossible de charger le catalogue. Ouvre un terminal dans VS Code et lance <code>npm start</code>, puis va sur <a href="http://localhost:3000">http://localhost:3000</a>.</p>';
+        return;
+      }
+
+      // Charger le CSS de chaque composant
+      for (const level of cat.levels) for (const it of level.items) {
+        if (!it.css) continue;
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = it.css;
+        document.head.appendChild(link);
+      }
+
+      let html = '';
+      let navHtml = '';
+
+      // Tokens
+      for (const [tier, label, lead] of [
+        ['semantic', 'Tokens sémantiques', 'Les décisions de design. Ce sont les seuls tokens que les composants utilisent.'],
+        ['primitive', 'Tokens primitifs', 'Le nuancier brut de la marque. Les sémantiques pointent vers eux.'],
+      ]) {
+        const groups = groupBy(doc.tokens.filter((t) => t.tier === tier), (t) => t.path.split('.')[0]);
+        navHtml += `<a href="#${tier}">${label}</a>`;
+        html += `<section class="cat-section" id="${tier}"><h2>${label}</h2><p class="cat-lead">${lead}</p>`;
+        for (const [g, list] of Object.entries(groups)) {
+          html += `<div class="cat-item"><h3>${esc(g)}</h3>${tokenTable(list, tier === 'semantic' ? doc.themes : [])}</div>`;
+        }
+        html += `</section>`;
+      }
+
+      // Composants
+      const leads = {
+        atoms: 'Les plus petites briques. Elles utilisent uniquement des tokens.',
+        molecules: 'Des atomes assemblés pour une fonction simple.',
+        organisms: 'Des blocs d’interface complets, faits de molécules et d’atomes.',
+        templates: 'La mise en page, sans contenu réel.',
+      };
+      for (const level of cat.levels) {
+        navHtml += `<a href="#${level.id}">${level.label} (${level.items.length})</a>`;
+        html += `<section class="cat-section" id="${level.id}"><h2>${level.label}</h2><p class="cat-lead">${leads[level.id]}</p>`;
+        if (!level.items.length) html += `<p class="cat-lead">Aucun pour l’instant.</p>`;
+        for (const it of level.items) {
+          navHtml += `<a class="cat-sub" href="#${level.id}-${esc(it.name)}">${esc(it.name)}</a>`;
+          const block = level.id === 'templates' || level.id === 'organisms' || level.id === 'molecules';
+          html += `
+            <div class="cat-item" id="${level.id}-${esc(it.name)}">
+              <h3>${esc(it.name)} <code>src/${level.id}/${esc(it.name)}/</code></h3>
+              ${it.description ? `<p class="cat-lead">${esc(it.description)}</p>` : ''}
+              <div class="cat-preview ${block ? 'cat-preview--block' : ''}">${it.html}</div>
+              <details><summary>Voir le code HTML</summary><pre><code>${esc(it.html.trim())}</code></pre></details>
+            </div>`;
+        }
+        html += `</section>`;
+      }
+
+      // Pages
+      navHtml += `<a href="#pages">Pages (${cat.pages.length})</a>`;
+      html += `<section class="cat-section" id="pages"><h2>Pages</h2><p class="cat-lead">Des écrans complets : un template rempli avec de vrais contenus.</p><div class="cat-pages">`;
+      html += cat.pages.map((p) => `<a class="btn btn--secondary" href="${p.url}" target="_blank">${esc(p.title)} ↗</a>`).join('') || '<p class="cat-lead">Aucune page.</p>';
+      html += `</div></section>`;
+
+      // Sélecteur de thème (si tokens/theme-*.json existe)
+      if (doc.themes.length) {
+        const current = localStorage.getItem('theme') || '';
+        if (current) document.documentElement.dataset.theme = current;
+        navHtml += `<div class="cat-theme"><strong>Thème</strong>` +
+          ['', ...doc.themes].map((th) => `<button class="btn btn--secondary btn--sm" data-theme-btn="${th}">${th || 'par défaut'}</button>`).join('') + `</div>`;
+      }
+
+      app.innerHTML = html;
+      nav.insertAdjacentHTML('beforeend', navHtml);
+      nav.querySelectorAll('[data-theme-btn]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const th = b.dataset.themeBtn;
+          if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
+          localStorage.setItem('theme', th);
+        }),
+      );
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    }
+    main();
+  </script>
+</body>
+</html>

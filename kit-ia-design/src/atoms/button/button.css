@@ -1,0 +1,57 @@
+/* Atome — Bouton
+   Variantes : .btn--primary, .btn--secondary
+   Tailles   : .btn--sm, (md par défaut), .btn--lg */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline-sm);
+  min-height: var(--size-control-md);
+  padding-inline: var(--space-inset-md);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-control);
+  font-family: var(--font-body-family);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-default) ease;
+}
+
+.btn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-width-focus);
+}
+
+.btn:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-action-primary-background);
+  color: var(--color-action-primary-text);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-action-primary-background-hover);
+}
+
+.btn--secondary {
+  background: var(--color-action-secondary-background);
+  color: var(--color-action-secondary-text);
+  border-color: var(--color-action-secondary-border);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--color-action-secondary-background-hover);
+}
+
+.btn--sm {
+  min-height: var(--size-control-sm);
+  padding-inline: var(--space-inset-sm);
+}
+
+.btn--lg {
+  min-height: var(--size-control-lg);
+  padding-inline: var(--space-inset-lg);
+  font-size: var(--font-body-size);
+}

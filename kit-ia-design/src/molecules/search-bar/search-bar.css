@@ -1,0 +1,11 @@
+/* Molécule — Barre de recherche
+   Compose : atoms/input + atoms/button */
+.search-bar {
+  display: flex;
+  gap: var(--space-inline-sm);
+  width: 100%;
+}
+
+.search-bar .input {
+  flex: 1;
+}

@@ -1,0 +1,40 @@
+/* Styles de base : appliqués à toute page du design system. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line-height);
+  color: var(--color-text-default);
+  background: var(--color-background-page);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  line-height: var(--font-heading-line-height);
+}
+h1 { font-size: var(--font-heading-size-h1); }
+h2 { font-size: var(--font-heading-size-h2); }
+h3 { font-size: var(--font-heading-size-h3); }
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-text-link);
+}
+
+code {
+  font-family: var(--font-code-family);
+}

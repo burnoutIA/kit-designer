@@ -1,0 +1,16 @@
+/* Molécule — Champ de formulaire complet
+   Compose : atoms/label + atoms/input + texte d'aide ou d'erreur */
+.form-field {
+  display: grid;
+  gap: var(--space-stack-xs);
+}
+
+.form-field__help {
+  color: var(--color-text-muted);
+  font-size: var(--font-caption-size);
+}
+
+.form-field__error {
+  color: var(--color-text-danger);
+  font-size: var(--font-caption-size);
+}
