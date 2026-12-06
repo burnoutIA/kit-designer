@@ -1,0 +1,162 @@
+/* Template — Présentation (slides)
+   Structure : barre du haut (titre, plan, score, compteur) / progression / slide / navigation.
+   Sans JavaScript, toutes les slides s'affichent les unes sous les autres.
+   Variantes de slide : --part (début de partie), --exercice (« À toi »), --quiz */
+.slides {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+  background: var(--color-background-page);
+}
+
+.slides__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-inline-md);
+  padding: var(--space-inset-sm) var(--space-inset-lg);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+  background: var(--color-background-surface);
+}
+
+.slides__title {
+  color: var(--color-text-default);
+  font-weight: var(--font-heading-weight);
+  text-decoration: none;
+}
+
+.slides__plan {
+  position: relative;
+}
+
+.slides__plan summary {
+  color: var(--color-text-muted);
+  font-size: var(--font-label-size);
+  cursor: pointer;
+}
+
+.slides__plan-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  gap: var(--space-stack-xs);
+  min-width: var(--size-sidebar);
+  margin-top: var(--space-stack-xs);
+  padding: var(--space-inset-sm);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  background: var(--color-background-surface);
+  box-shadow: var(--elevation-raised);
+}
+
+.slides__plan-link {
+  padding: var(--space-inset-xs) var(--space-inset-sm);
+  border-radius: var(--radius-control);
+  color: var(--color-text-default);
+  font-size: var(--font-label-size);
+  text-decoration: none;
+}
+
+.slides__plan-link:hover {
+  background: var(--color-background-subtle);
+}
+
+.slides__status {
+  display: flex;
+  gap: var(--space-inline-md);
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+  font-size: var(--font-label-size);
+}
+
+.slides__progress {
+  height: var(--size-progress);
+  background: var(--color-background-subtle);
+}
+
+.slides__progress-fill {
+  height: 100%;
+  background: var(--color-action-primary-background);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-duration-default) ease;
+}
+
+.slides__deck {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-stack-xl);
+  padding: var(--space-stack-xl) var(--space-inset-lg);
+}
+
+.slides__slide {
+  display: grid;
+  align-content: center;
+  gap: var(--space-stack-md);
+  width: 100%;
+  max-width: var(--size-reading);
+}
+
+.slides__slide[hidden] {
+  display: none;
+}
+
+.slides__kicker {
+  color: var(--color-text-link);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-heading-weight);
+  text-transform: uppercase;
+}
+
+.slides__slide--part {
+  justify-items: center;
+  text-align: center;
+}
+
+.slides__slide--part .prose {
+  justify-items: center;
+}
+
+.slides__slide--part h1 {
+  font-size: var(--font-heading-size-display);
+}
+
+.slides__slide--part p {
+  color: var(--color-text-muted);
+  font-size: var(--font-heading-size-h3);
+}
+
+.slides__slide--exercice {
+  padding: var(--space-inset-lg);
+  border: var(--border-width-focus) solid var(--color-border-focus);
+  border-radius: var(--radius-card);
+  background: var(--color-background-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.slides__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline-md);
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border-top: var(--border-width-default) solid var(--color-border-default);
+  background: var(--color-background-surface);
+}
+
+.slides__hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-caption-size);
+}
+
+@media (max-width: 640px) {
+  .slides__deck {
+    padding: var(--space-stack-lg) var(--space-inset-md);
+  }
+  .slides__hint {
+    display: none;
+  }
+}

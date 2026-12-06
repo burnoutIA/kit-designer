@@ -1,0 +1,75 @@
+/* Organisme — Question de QCM
+   Une question, des réponses (boutons radio) et une explication par réponse,
+   affichée dès qu'on a répondu (fonctionne sans JavaScript, grâce à :has()).
+   Variantes de réponse : .quiz__option--correct, .quiz__option--wrong */
+.quiz {
+  display: grid;
+  gap: var(--space-stack-md);
+  margin: 0;
+}
+
+.quiz__question {
+  font-size: var(--font-heading-size-h2);
+  font-weight: var(--font-heading-weight);
+  line-height: var(--font-heading-line-height);
+}
+
+.quiz__options {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.quiz__option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-stack-xs) var(--space-inline-sm);
+  padding: var(--space-inset-sm) var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: var(--color-background-surface);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-default) ease;
+}
+
+.quiz__option:hover {
+  background: var(--color-background-subtle);
+}
+
+.quiz__option input {
+  margin: 0;
+  accent-color: var(--color-action-primary-background);
+}
+
+.quiz__feedback {
+  display: none;
+  grid-column: 2;
+  font-size: var(--font-label-size);
+}
+
+.quiz__option:has(input:checked) .quiz__feedback {
+  display: block;
+}
+
+.quiz__option--correct:has(input:checked) {
+  border-color: var(--color-feedback-success-text);
+  background: var(--color-feedback-success-background);
+}
+
+.quiz__option--correct:has(input:checked) .quiz__feedback {
+  color: var(--color-feedback-success-text);
+}
+
+.quiz__option--wrong:has(input:checked) {
+  border-color: var(--color-border-danger);
+  background: var(--color-feedback-danger-background);
+}
+
+.quiz__option--wrong:has(input:checked) .quiz__feedback {
+  color: var(--color-feedback-danger-text);
+}
+
+/* Après une réponse, la bonne réponse est mise en évidence */
+.quiz:has(input:checked) .quiz__option--correct {
+  border-color: var(--color-feedback-success-text);
+}

@@ -1,6 +1,6 @@
 # Design system « Atelier » — instructions pour l'agent
 
-Lu automatiquement au début de chaque conversation. Garde-le court : `npm run budget` le vérifie.
+Lu à chaque conversation : garde-le court (`npm run budget`).
 
 ## L'utilisateur
 
@@ -19,7 +19,7 @@ Un **designer**, pas un développeur. Son HTML est une **maquette interactive**,
 
 1. Aucune valeur en dur dans `src/` : uniquement des **tokens sémantiques** `var(--…)`. Jamais de token, de classe ou de composant inventé.
 2. Un composant ne définit que ses propres classes ; pour changer un autre composant, on y ajoute une variante.
-3. Ne jamais modifier les fichiers générés : `src/styles/tokens.css`, `tokens-doc.json`, `INVENTAIRE.md`, `src/atoms/icon/icon.html`.
+3. Ne jamais modifier les fichiers générés : `src/styles/tokens.css`, `tokens-doc.json`, `INVENTAIRE.md`, `src/atoms/icon/icon.html`, `docs/` et `cours/index.html` (on modifie leurs `.md`).
 4. Icônes : uniquement celles de l'atome `icon`. Une icône manquante → son SVG dans `src/atoms/icon/svg/`.
 5. Accessibilité visible (contrastes, focus, états, tailles) et tout en français.
 

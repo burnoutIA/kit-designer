@@ -115,6 +115,17 @@ watch(path.join(ROOT, 'src'), (_, file) => {
 });
 fs.watch(path.join(ROOT, 'index.html'), notify);
 
+// Doc et cours : on régénère le HTML quand un .md change (le HTML généré n'est pas surveillé : pas de boucle)
+const docs = debounce(() => {
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'build-docs.js')], { encoding: 'utf8' });
+  if (r.status !== 0) process.stdout.write(r.stdout + r.stderr);
+  notify();
+}, 300);
+const onMarkdown = (_, file) => file && file.endsWith('.md') && docs();
+watch(path.join(ROOT, 'guide'), onMarkdown);
+watch(path.join(ROOT, 'cours'), onMarkdown);
+fs.watch(ROOT, onMarkdown); // ANTISECHE.md, README.md…
+
 // ── Serveur ─────────────────────────────────────────────────
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);

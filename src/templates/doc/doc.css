@@ -1,0 +1,87 @@
+/* Template — Documentation
+   Structure : sommaire latéral fixe + contenu (organisme prose) découpé en sections.
+   Responsive : sous 900px, le sommaire passe au-dessus du contenu. */
+.doc {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) 1fr;
+  min-height: 100vh;
+  background: var(--color-background-page);
+}
+
+.doc__sidebar {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+  height: 100vh;
+  overflow-y: auto;
+  padding: var(--space-inset-lg);
+  border-inline-end: var(--border-width-default) solid var(--color-border-default);
+  background: var(--color-background-surface);
+}
+
+.doc__brand {
+  margin-bottom: var(--space-stack-sm);
+  color: var(--color-text-default);
+  font-size: var(--font-heading-size-h3);
+  font-weight: var(--font-heading-weight);
+  text-decoration: none;
+}
+
+.doc__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-sm);
+  margin-bottom: var(--space-stack-md);
+}
+
+.doc__link {
+  padding-block: var(--space-inset-xs);
+  color: var(--color-text-muted);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  text-decoration: none;
+}
+
+.doc__link:hover,
+.doc__link[aria-current="true"] {
+  color: var(--color-text-link);
+}
+
+.doc__link--sub {
+  padding-inline-start: var(--space-inset-sm);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-body-weight);
+}
+
+.doc__main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xl);
+  min-width: 0;
+  padding: var(--space-stack-xl) var(--space-inset-lg);
+}
+
+.doc__section {
+  max-width: var(--size-reading);
+  padding-bottom: var(--space-stack-xl);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+  scroll-margin-top: var(--space-stack-lg);
+}
+
+@media (max-width: 900px) {
+  .doc {
+    grid-template-columns: 1fr;
+  }
+  .doc__sidebar {
+    position: static;
+    height: auto;
+    border-inline-end: 0;
+    border-bottom: var(--border-width-default) solid var(--color-border-default);
+  }
+  /* Sur petit écran, seulement les chapitres : le sommaire détaillé repousserait le contenu trop bas */
+  .doc__link--sub {
+    display: none;
+  }
+}

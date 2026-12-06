@@ -101,7 +101,10 @@
       "lg": {"$value": "{size.6}"}
     },
     "card-min": {"$value": "{size.72}", "$description": "Largeur minimale d'une carte dans une grille"},
-    "content-max": {"$value": "{size.container}", "$description": "Largeur maximale du contenu"}
+    "content-max": {"$value": "{size.container}", "$description": "Largeur maximale du contenu"},
+    "sidebar": {"$value": "{size.72}", "$description": "Largeur d'une barre latérale (sommaire de la doc)"},
+    "reading": {"$value": "{size.190}", "$description": "Largeur confortable pour lire un texte"},
+    "progress": {"$value": "{space.1}", "$description": "Épaisseur d'une barre de progression"}
   },
   "radius": {
     "$type": "dimension",
@@ -138,7 +141,8 @@
         "$type": "dimension",
         "h1": {"$value": "{font.size.4xl}"},
         "h2": {"$value": "{font.size.2xl}"},
-        "h3": {"$value": "{font.size.lg}"}
+        "h3": {"$value": "{font.size.lg}"},
+        "display": {"$value": "{font.size.5xl}", "$description": "Très grand titre (slide de partie)"}
       }
     },
     "code": {

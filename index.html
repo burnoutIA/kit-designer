@@ -50,11 +50,15 @@
     .shd { width: 40px; height: 28px; background: var(--color-background-surface); border-radius: var(--radius-control); }
     .tier { font-size: var(--font-caption-size); }
     .cat-pages { display: grid; gap: var(--space-stack-sm); }
+    .cat-links { display: grid; gap: var(--space-stack-xs); margin-bottom: var(--space-stack-md); }
+    /* Aperçu des templates : pas de hauteur d'écran ni de sommaire collant dans une vignette */
+    .cat-preview--block > * { min-height: 0; }
+    .cat-preview--block [class$="__sidebar"] { position: static; height: auto; }
   </style>
 </head>
 <body>
   <div class="cat">
-    <nav class="cat-nav" id="nav" aria-label="Sommaire du catalogue"><strong>Atelier DS</strong></nav>
+    <nav class="cat-nav" id="nav" aria-label="Sommaire du catalogue"><strong>Atelier DS</strong><div class="cat-links"><a class="btn btn--secondary btn--sm" href="/cours/">Le cours</a><a class="btn btn--secondary btn--sm" href="/docs/">La documentation</a></div></nav>
     <main class="cat-main" id="app"><p>Chargement…</p></main>
   </div>
 

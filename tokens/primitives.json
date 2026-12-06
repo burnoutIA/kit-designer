@@ -71,6 +71,7 @@
     "12": {"$value": "48px"},
     "16": {"$value": "64px"},
     "72": {"$value": "288px"},
+    "190": {"$value": "760px"},
     "container": {"$value": "1200px"}
   },
   "radius": {
@@ -100,7 +101,8 @@
       "xl": {"$value": "20px"},
       "2xl": {"$value": "24px"},
       "3xl": {"$value": "32px"},
-      "4xl": {"$value": "40px"}
+      "4xl": {"$value": "40px"},
+      "5xl": {"$value": "56px"}
     },
     "weight": {
       "$type": "fontWeight",

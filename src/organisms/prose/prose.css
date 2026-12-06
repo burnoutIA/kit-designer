@@ -1,0 +1,95 @@
+/* Organisme — Contenu rédactionnel
+   Met en forme un texte long (issu du markdown) : titres, paragraphes, listes,
+   tableaux, code, citations. Utilisé par les templates doc et slides. */
+.prose {
+  display: grid;
+  gap: var(--space-stack-md);
+  min-width: 0;
+  color: var(--color-text-default);
+}
+
+.prose h1 { font-size: var(--font-heading-size-h1); }
+.prose h2 { font-size: var(--font-heading-size-h2); margin-top: var(--space-stack-md); }
+.prose h3 { font-size: var(--font-heading-size-h3); margin-top: var(--space-stack-sm); }
+.prose h1,
+.prose h2,
+.prose h3 { scroll-margin-top: var(--space-stack-lg); }
+
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: var(--space-stack-xs);
+  margin: 0;
+  padding-inline-start: var(--space-inset-lg);
+}
+
+.prose li > ul,
+.prose li > ol,
+.prose li > blockquote {
+  margin-top: var(--space-stack-xs);
+}
+
+.prose a {
+  color: var(--color-text-link);
+}
+
+.prose code {
+  padding-inline: var(--space-inset-xs);
+  border-radius: var(--radius-control);
+  background: var(--color-background-subtle);
+  font-family: var(--font-code-family);
+  font-size: var(--font-label-size);
+}
+
+.prose pre {
+  margin: 0;
+  padding: var(--space-inset-md);
+  overflow-x: auto;
+  border-radius: var(--radius-control);
+  background: var(--color-background-subtle);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: var(--font-caption-size);
+}
+
+.prose blockquote {
+  display: grid;
+  gap: var(--space-stack-sm);
+  margin: 0;
+  padding: var(--space-inset-md);
+  border-inline-start: var(--border-width-focus) solid var(--color-border-focus);
+  border-radius: var(--radius-control);
+  background: var(--color-feedback-info-background);
+}
+
+.prose hr {
+  width: 100%;
+  border: 0;
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.prose__table {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-label-size);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-inset-xs) var(--space-inset-sm);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose th {
+  color: var(--color-text-muted);
+  font-weight: var(--font-label-weight);
+}

@@ -14,3 +14,5 @@ src/styles/tokens.css
 src/styles/tokens-doc.json
 INVENTAIRE.md
 src/atoms/icon/icon.html
+docs/index.html
+cours/index.html
