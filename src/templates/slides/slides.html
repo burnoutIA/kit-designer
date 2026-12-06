@@ -1,27 +1,27 @@
-<!-- description: Présentation façon slides : barre du haut, progression, une slide à la fois, navigation. Variantes de slide : --part, --exercice, --quiz. Utilisé par le cours généré (cours/index.html). -->
+<!-- description: Présentation façon slides : barre du haut, progression, une slide à la fois, navigation. Variantes de slide : --part (début de partie), --exercice. En action : le cours du kit (cours/index.html). -->
 <div class="slides">
   <header class="slides__bar">
-    <a class="slides__title" href="#">Cours IA × Design</a>
+    <a class="slides__title" href="#">Titre de la présentation</a>
     <details class="slides__plan">
       <summary>Plan</summary>
-      <nav class="slides__plan-list"><a class="slides__plan-link" href="#">1. L'IA agentique</a></nav>
+      <nav class="slides__plan-list"><a class="slides__plan-link" href="#">Partie</a></nav>
     </details>
-    <div class="slides__status"><span>QCM : 3 / 5</span><span>4 / 60</span></div>
+    <div class="slides__status"><span>Score</span><span>Slide 2 / 10</span></div>
   </header>
   <div class="slides__progress"><div class="slides__progress-fill"></div></div>
   <main class="slides__deck">
     <section class="slides__slide slides__slide--part">
-      <p class="slides__kicker">Partie 1</p>
-      <div class="prose"><h1>L'IA agentique</h1><p>Elle ne répond pas : elle agit.</p></div>
+      <p class="slides__kicker">Variante --part</p>
+      <div class="prose"><h1>Titre de partie</h1><p>Sous-titre de la partie.</p></div>
     </section>
     <section class="slides__slide slides__slide--exercice">
-      <p class="slides__kicker">🧪 À toi · 15 min</p>
-      <div class="prose"><h2>Le filet de sécurité</h2><p>Initialise Git et fais un premier commit.</p></div>
+      <p class="slides__kicker">Variante --exercice</p>
+      <div class="prose"><h2>Titre de l'exercice</h2><p>Consignes de l'exercice.</p></div>
     </section>
   </main>
   <footer class="slides__nav">
     <button class="btn btn--secondary" type="button">← Précédent</button>
-    <span class="slides__hint">Flèches ← → du clavier</span>
+    <span class="slides__hint">Aide à la navigation</span>
     <button class="btn btn--primary" type="button">Suivant →</button>
   </footer>
 </div>

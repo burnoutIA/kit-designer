@@ -1,7 +1,7 @@
 /* Template — Présentation (slides)
    Structure : barre du haut (titre, plan, score, compteur) / progression / slide / navigation.
    Sans JavaScript, toutes les slides s'affichent les unes sous les autres.
-   Variantes de slide : --part (début de partie), --exercice (« À toi »), --quiz */
+   Variantes de slide : --part (début de partie), --exercice (« À toi ») */
 .slides {
   display: grid;
   grid-template-rows: auto auto 1fr auto;

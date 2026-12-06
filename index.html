@@ -54,6 +54,7 @@
     /* Aperçu des templates : pas de hauteur d'écran ni de sommaire collant dans une vignette */
     .cat-preview--block > * { min-height: 0; }
     .cat-preview--block [class$="__sidebar"] { position: static; height: auto; }
+    .cat-note { font-size: var(--font-label-size); color: var(--color-text-muted); }
   </style>
 </head>
 <body>
@@ -118,6 +119,8 @@
       }
 
       let html = '';
+      // « En action : … (cours/index.html) » dans la description → lien vers la vraie page
+      const live = (d) => { const m = d.match(/En action[^(]*\(([^)]+\.html)\)/); return m ? ` <a href="/${m[1]}">Voir en action ↗</a>` : ''; };
       let navHtml = '';
 
       // Tokens
@@ -152,7 +155,8 @@
             <div class="cat-item" id="${level.id}-${esc(it.name)}">
               <h3>${esc(it.name)} <code>src/${level.id}/${esc(it.name)}/</code></h3>
               ${it.description ? `<p class="cat-lead">${esc(it.description)}</p>` : ''}
-              <div class="cat-preview ${block ? 'cat-preview--block' : ''}">${it.html}</div>
+              ${level.id === 'templates' ? `<p class="cat-note">Aperçu de la mise en page, avec du contenu de remplissage : rien n'est cliquable.${live(it.description)}</p>` : ''}
+              <div class="cat-preview ${block ? 'cat-preview--block' : ''} ${level.id === 'templates' ? 'cat-preview--template' : ''}" ${level.id === 'templates' ? 'inert' : ''}>${it.html}</div>
               <details><summary>Voir le code HTML</summary><pre><code>${esc(it.html.trim())}</code></pre></details>
             </div>`;
         }

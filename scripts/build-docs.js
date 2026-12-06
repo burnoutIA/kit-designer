@@ -321,7 +321,7 @@ function buildCourse() {
           return `<label class="quiz__option quiz__option--${ok ? 'correct' : 'wrong'}"><input type="radio" name="${name}" value="${k}"><span>${inline(o[2], ctx)}</span><span class="quiz__feedback">${fb}</span></label>`;
         })
         .join('\n        ');
-      return `<section class="slides__slide slides__slide--quiz" data-n="${n}" aria-label="Question ${q}">
+      return `<section class="slides__slide" data-n="${n}" aria-label="Question ${q}">
       <p class="slides__kicker">QCM · question ${q}</p>
       ${before}
       <form class="quiz" data-quiz="${name}" onsubmit="return false">
